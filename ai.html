@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Integration - Listenara</title>
+  <meta name="description" content="Use Listenara with Codex when you choose.">
+  <link rel="icon" href="assets/listenara-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Listenara home">
+      <img src="assets/listenara-icon.png" alt="" width="34" height="34">
+      <span>Listenara</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="download.html">Download</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="install.html">Install</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <p class="eyebrow">AI Integration</p>
+    <h1>Use Listenara with Codex.</h1>
+    <p>Listenara works as a normal Mac app without AI. The optional AI skill tells Codex how to open Listenara, use the audio source you choose, and avoid reading transcript text unless you ask.</p>
+
+    <section class="support-box">
+      <h2>Open Listenara yourself</h2>
+      <ol class="plain-list">
+        <li>Install <code>Listenara.app</code> in Applications.</li>
+        <li>Open <code>Listenara.app</code>.</li>
+        <li>Listenara opens its local preview and control page.</li>
+        <li>Choose Microphone or System Audio, then start when you are ready.</li>
+      </ol>
+    </section>
+
+    <section class="support-box">
+      <h2>Add the optional AI skill</h2>
+      <p>The skill is not required to use Listenara. It is recommended if you want Codex to open the preview and run the right local commands.</p>
+      <ol class="plain-list">
+        <li>Download and unzip the Listenara AI skills package.</li>
+        <li>For Codex, copy <code>codex/listenara</code> to your Codex skills folder, usually <code>~/.codex/skills/listenara</code>.</li>
+        <li>Restart Codex if it does not detect new skills automatically.</li>
+      </ol>
+      <a class="button" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-ai-skills.zip">Download AI Skills</a>
+    </section>
+
+    <section class="support-box">
+      <h2>What to type in Codex</h2>
+      <ul class="plain-list prompt-list">
+        <li><code>Run Listenara.</code> Opens the local preview and control page. It should not start recording.</li>
+        <li><code>Start Listenara with microphone transcription.</code></li>
+        <li><code>Start Listenara with system audio transcription.</code></li>
+        <li><code>Start Listenara with system audio and translate to Arabic.</code></li>
+        <li><code>Summarize my latest Listenara session.</code> Use this only when you want the assistant to read transcript text.</li>
+      </ul>
+    </section>
+
+    <section class="support-box">
+      <h2>What the skill does</h2>
+      <p>For <code>Run Listenara</code>, the skill tells Codex to run <code>listenara preview --json</code> and open the returned local preview URL inside the Codex browser or preview.</p>
+      <p>For recording, Codex should use microphone or system audio only after you ask for that source. It should not open Safari or Chrome automatically unless you ask.</p>
+    </section>
+
+    <section class="support-box">
+      <h2>Privacy boundary</h2>
+      <p>Launching Listenara and opening the local preview keeps transcription and translation local on your Mac. If you ask Codex to read, summarize, rewrite, or transform transcript text, that text may enter the Codex chat context.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Listenara by Avenrow Labs</span>
+    <nav aria-label="Footer navigation">
+      <a href="ai.html">AI</a>
+      <a href="releases.html">Releases</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </footer>
+  <script src="stats.js"></script>
+</body>
+</html>

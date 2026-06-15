@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download - Listenara</title>
+  <meta name="description" content="Download Listenara v1.0.0 (1) for Mac and buy a US$29 one-time personal license.">
+  <link rel="icon" href="assets/listenara-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Listenara home">
+      <img src="assets/listenara-icon.png" alt="" width="34" height="34">
+      <span>Listenara</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="download.html">Download</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="install.html">Install</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <p class="eyebrow">Download</p>
+    <h1>Listenara v1.0.0 (1) for Mac.</h1>
+    <p>Download the Mac trial. It includes 60 transcription minutes and translation.</p>
+
+    <section class="support-box">
+      <h2>Requirements</h2>
+      <ul class="plain-list">
+        <li>macOS 26.4 or later.</li>
+        <li>Microphone, Speech Recognition, and System Audio permissions when prompted.</li>
+      </ul>
+    </section>
+
+    <section class="support-box">
+      <h2>Language support</h2>
+      <p>Listenara shows Arabic, English, French, German, Hindi, Italian, Japanese, Mandarin Chinese, Portuguese (Brazil), and Spanish in the Transcribe and Translate menus.</p>
+      <p>Actual transcription and translation availability depends on Apple Speech and Apple Translation support on your Mac. Translation may require installed Apple Translation language models.</p>
+    </section>
+
+    <section class="support-box">
+      <h2>Trial Download</h2>
+      <p>Download the current Version 1.0.0 (1) DMG.</p>
+      <label class="agreement">
+        <input id="downloadAgreement" type="checkbox">
+        <span>I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a> before downloading.</span>
+      </label>
+      <div class="actions">
+        <a id="downloadButton" class="button primary disabled" aria-disabled="true" data-download-url="https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b1.dmg">Download DMG</a>
+        <a class="button" href="releases.html">Release Notes</a>
+      </div>
+      <noscript>
+        <p class="launch-note">JavaScript is required to confirm agreement before downloading. Email listenara.app@gmail.com for help.</p>
+      </noscript>
+    </section>
+
+    <section id="buy" class="support-box">
+      <h2>Buy License</h2>
+      <p>A one-time personal license is US$29 and can be activated on up to 3 personal Macs.</p>
+      <label class="agreement">
+        <input id="purchaseAgreement" type="checkbox">
+        <span>I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a> before buying.</span>
+      </label>
+      <div id="paypal-button-container" class="paypal-button-container" aria-label="PayPal checkout for Listenara Personal License" hidden></div>
+      <p id="checkout-status" class="checkout-status" role="status">Agree to the Terms and Privacy Policy to load PayPal checkout.</p>
+      <noscript>
+        <p class="launch-note">PayPal checkout requires JavaScript. Email listenara.app@gmail.com for help.</p>
+      </noscript>
+    </section>
+
+    <section class="support-box">
+      <h2>Opening the app</h2>
+      <p>This first direct-download release is not notarized yet. If macOS blocks the first launch, click OK, then approve Listenara in System Settings &gt; Privacy &amp; Security.</p>
+      <a class="button" href="install.html">Install Instructions</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>Listenara by Avenrow Labs</span>
+    <nav aria-label="Footer navigation">
+      <a href="ai.html">AI</a>
+      <a href="releases.html">Releases</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </footer>
+  <script src="stats.js"></script>
+  <script>
+    (() => {
+      const workerBaseURL = "https://listenara-license-worker.listenara-app.workers.dev";
+      const status = document.getElementById("checkout-status");
+      const container = document.getElementById("paypal-button-container");
+      const purchaseAgreement = document.getElementById("purchaseAgreement");
+      const downloadAgreement = document.getElementById("downloadAgreement");
+      const downloadButton = document.getElementById("downloadButton");
+      let checkoutStarted = false;
+
+      function setStatus(message, tone = "") {
+        status.textContent = message;
+        status.dataset.tone = tone;
+      }
+
+      function syncDownloadState() {
+        const agreed = downloadAgreement.checked;
+        downloadButton.classList.toggle("disabled", !agreed);
+        downloadButton.setAttribute("aria-disabled", agreed ? "false" : "true");
+        if (agreed) {
+          downloadButton.href = downloadButton.dataset.downloadUrl;
+        } else {
+          downloadButton.removeAttribute("href");
+        }
+      }
+
+      downloadAgreement.addEventListener("change", syncDownloadState);
+      downloadButton.addEventListener("click", (event) => {
+        if (!downloadAgreement.checked) {
+          event.preventDefault();
+          downloadAgreement.focus();
+        }
+      });
+      syncDownloadState();
+
+      async function fetchJSON(path, options = {}) {
+        const response = await fetch(`${workerBaseURL}${path}`, {
+          ...options,
+          headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+          }
+        });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(body.message || "PayPal checkout is unavailable.");
+        }
+        return body;
+      }
+
+      function loadPayPalSDK(clientID, currency, intent) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          const params = new URLSearchParams({
+            "client-id": clientID,
+            currency,
+            intent,
+            components: "buttons"
+          });
+          script.src = `https://www.paypal.com/sdk/js?${params.toString()}`;
+          script.async = true;
+          script.onload = resolve;
+          script.onerror = () => reject(new Error("PayPal checkout could not load."));
+          document.body.appendChild(script);
+        });
+      }
+
+      async function startCheckout() {
+        if (checkoutStarted || !purchaseAgreement.checked) {
+          return;
+        }
+        checkoutStarted = true;
+        container.hidden = false;
+        setStatus("Loading secure PayPal checkout...");
+        window.listenaraStats?.track("paypal_load");
+        try {
+          const config = await fetchJSON("/paypal/client-config");
+          await loadPayPalSDK(config.clientID, config.currency || "USD", config.intent || "capture");
+          if (!window.paypal || !window.paypal.Buttons) {
+            throw new Error("PayPal checkout could not start.");
+          }
+          await window.paypal.Buttons({
+            style: {
+              layout: "vertical",
+              color: "gold",
+              shape: "rect",
+              label: "pay"
+            },
+            createOrder: async () => {
+              if (!purchaseAgreement.checked) {
+                throw new Error("Please agree to the Terms and Privacy Policy before checkout.");
+              }
+              setStatus("Opening secure PayPal checkout...");
+              const order = await fetchJSON("/paypal/create-order", {
+                method: "POST",
+                body: "{}"
+              });
+              return order.id;
+            },
+            onApprove: async (data) => {
+              setStatus("Capturing payment...");
+              await fetchJSON("/paypal/capture-order", {
+                method: "POST",
+                body: JSON.stringify({ orderID: data.orderID })
+              });
+              window.listenaraStats?.track("paypal_success", { once: false });
+              setStatus("Payment complete. Check your email for your Listenara license key.", "success");
+            },
+            onCancel: () => {
+              setStatus("Checkout canceled. No payment was taken.");
+            },
+            onError: (error) => {
+              console.error(error);
+              window.listenaraStats?.track("paypal_error", { once: false });
+              setStatus("PayPal checkout failed. Please try again or email listenara.app@gmail.com.", "error");
+            }
+          }).render(container);
+          setStatus("Use PayPal to buy a Listenara Personal License for US$29.");
+        } catch (error) {
+          checkoutStarted = false;
+          container.hidden = true;
+          console.error(error);
+          window.listenaraStats?.track("paypal_error", { once: false });
+          setStatus("PayPal checkout is unavailable. Email listenara.app@gmail.com for help.", "error");
+        }
+      }
+
+      purchaseAgreement.addEventListener("change", () => {
+        if (purchaseAgreement.checked) {
+          container.hidden = false;
+          if (checkoutStarted) {
+            setStatus("Use PayPal to buy a Listenara Personal License for US$29.");
+          } else {
+            startCheckout();
+          }
+        } else if (!checkoutStarted) {
+          container.hidden = true;
+          setStatus("Agree to the Terms and Privacy Policy to load PayPal checkout.");
+        } else {
+          container.hidden = true;
+          setStatus("Agree to the Terms and Privacy Policy to load PayPal checkout.");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
