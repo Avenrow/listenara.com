@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>Release Notes - Listenara</title>
   <meta name="description" content="Listenara release notes and direct-download version history.">
   <link rel="icon" href="assets/listenara-icon.png">
@@ -26,6 +27,61 @@
     <p class="eyebrow">Release Notes</p>
     <h1>Listenara version history.</h1>
     <p>The Download page points to the latest recommended build.</p>
+
+    <section class="support-box">
+      <h2>Version 1.0.0 (6) — current release</h2>
+      <p>Build 6 adds the synchronized local recording Library, automatic audio and transcript retention, optional paired translation, native single-file audio import, search and organization, recoverable Trash, shared text sizing, and major reliability and privacy hardening.</p>
+      <ul class="plain-list">
+        <li>Adds <strong>Move to Trash</strong> to the post-Stop saved-recording panel, targeting the exact whole recording and offering immediate Undo.</li>
+        <li>Adds standard View-menu text-size commands that affect transcript and translation text only, share one setting across Recorder and Library, and persist between launches.</li>
+        <li>Retains native single-file audio import, synchronized Library playback, local processing, and protocol-v1 compatibility.</li>
+        <li>Targets Apple-silicon Macs running macOS 26.4 or later.</li>
+      </ul>
+    </section>
+
+    <section class="support-box">
+      <h2>Version 1.0.0 (5) — superseded before publication</h2>
+      <p>Build 5 adds a native single-file Import Audio workflow that privately copies authorized audio, transcribes it on-device, optionally translates it, and adds it to the Library without expanding the Library’s viewer-focused interface.</p>
+      <ul class="plain-list">
+        <li>Adds native <strong>File → Import Audio…</strong> for one authorized audio file at a time, with a filename-based title, optional description, and the Recorder's current transcription and translation choices.</li>
+        <li>Copies imported audio into private Library storage, then uses on-device Apple Speech and optional local Apple Translation without exposing the original path through the Library web view or local API.</li>
+        <li>Shows simple Waiting, Transcribing, and Translating progress in the read-only Library and retains failed items for Retry Import or Trash.</li>
+        <li>Keeps the Library viewer-focused with no import toolbar or Imported category; advanced batch audio import and portable <code>.listenara</code> package import remain compatibility CLI/API workflows.</li>
+        <li>Gives live recording priority over imported-audio recognition while preserving safe import pause, requeue, and resume behavior.</li>
+      </ul>
+    </section>
+
+    <section class="support-box">
+      <h2>Version 1.0.0 (4) — superseded before publication</h2>
+      <p>Adds a synchronized recording Library with automatic audio and transcript retention, local organization, playback, whole-recording export and Trash, plus structured optional AI workflows.</p>
+      <ul class="plain-list">
+        <li>Adds separate native Recorder and Library windows; Stop now retains audio and transcription together, plus translation when requested.</li>
+        <li>Adds a read-only synchronized viewer with seekable playback, search, tags, collections, favorites, batch actions, whole-recording export, and 30-day recoverable Trash.</li>
+        <li>Keeps title and optional description editable without exposing transcript or translation editing in the human Library.</li>
+        <li>Adds optional advanced local-agent interfaces for imports, portable <code>.listenara</code> packages, proposals, and named artifacts.</li>
+        <li>Keeps processing and storage local with no cloud sync, account, app analytics, embedded AI provider, or automatic session upload.</li>
+      </ul>
+    </section>
+
+    <section class="support-box">
+      <h2>Version 1.0.0 (3) — superseded before publication</h2>
+      <p>Adds the native app window, deterministic local-server readiness, and the versioned local-agent protocol.</p>
+      <ul class="plain-list">
+        <li>Opens Listenara's local HTML interface inside a native Mac window instead of launching the default browser.</li>
+        <li>Waits for the authenticated localhost server to become ready and recovers stale or stopped preview state.</li>
+        <li>Adds protocol-version and capability discovery for Codex and other authorized local agents.</li>
+        <li>Strengthens local endpoint authentication, privacy-safe metadata, release checks, and payment Worker validation.</li>
+      </ul>
+    </section>
+
+    <section class="support-box">
+      <h2>Version 1.0.0 (2) — superseded before publication</h2>
+      <p>Browser preview reliability update.</p>
+      <ul class="plain-list">
+        <li>Fixes browser preview startup and refresh stalls caused by slow or denied local Keychain license checks.</li>
+        <li>Keeps explicit license activation and license status checks on the normal license path.</li>
+      </ul>
+    </section>
 
     <section class="support-box">
       <h2>Version 1.0.0 (1)</h2>

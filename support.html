@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>Support - Listenara</title>
   <meta name="description" content="Listenara support for license, install, and product questions.">
   <link rel="icon" href="assets/listenara-icon.png">
@@ -29,7 +30,18 @@
 
     <section class="support-box">
       <h2>Privacy reminder</h2>
-      <p>Keep license keys private. Do not send private audio, transcripts, saved sessions, or exports unless support specifically asks for the minimum information needed.</p>
+      <p>Keep license keys private. Do not send private audio, transcripts, Listenara packages, artifacts, saved sessions, or exports unless support specifically asks for the minimum information needed.</p>
+    </section>
+
+    <section class="support-box">
+      <h2>Library recovery</h2>
+      <p>Deleting a recording moves it to the Library Trash for 30 days by default. Check Trash and use Restore before sending private session data to support. If interrupted audio cannot be safely played, Listenara keeps recoverable data internally and shows that audio is unavailable.</p>
+    </section>
+
+    <section class="support-box">
+      <h2>Closing a MacBook lid while recording</h2>
+      <p>If closing the lid puts the Mac to sleep while Listenara is recording, active capture stops and the recording is saved once. The same rule applies to an explicitly started CLI recording. If the app still shows Starting…, startup is cancelled before capture and no recording is created. Reopening the Mac refreshes the saved result; recording never restarts automatically. Time asleep and finalization time do not count toward the recording duration or trial use.</p>
+      <p>If a supported closed-lid setup keeps macOS awake, recording continues normally until you press Stop. A force quit or sudden power loss follows the separate interrupted-recording recovery path.</p>
     </section>
 
     <section class="support-box">
@@ -39,7 +51,7 @@
 
     <section class="support-box">
       <h2>Install help</h2>
-      <p>This first direct-download release is not notarized yet. If macOS blocks the first launch, follow the install instructions.</p>
+      <p>This direct-download release is intentionally not notarized. If macOS blocks the first launch, follow the install instructions.</p>
       <a class="button" href="install.html">Install Instructions</a>
     </section>
 

@@ -37,13 +37,6 @@
     });
     const url = `${workerBaseURL}/stats/event`;
 
-    if (navigator.sendBeacon) {
-      const blob = new Blob([body], { type: "application/json" });
-      if (navigator.sendBeacon(url, blob)) {
-        return;
-      }
-    }
-
     fetch(url, {
       method: "POST",
       mode: "cors",

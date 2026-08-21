@@ -1,13 +1,15 @@
 {
   "schemaVersion": 1,
   "latestVersion": "1.0.0",
-  "latestBuild": 1,
-  "displayVersion": "Listenara v1.0.0 (1)",
+  "latestBuild": 6,
+  "displayVersion": "Listenara v1.0.0 (6)",
   "downloadPageURL": "https://listenara.com/download.html",
-  "downloadURL": "https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b1.dmg",
-  "checksumURL": "https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b1.dmg.sha256",
-  "sha256": "f3b6a42275eafebc7cc3d0f1018b4986a94d6011de209bfa22cc97d5a67499d1",
-  "releaseNotes": "First final direct-download build with build-aware update notifications, simplified license activation, and local transcription and translation.",
-  "publishedAt": "2026-06-14",
+  "downloadURL": "https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b6.dmg",
+  "checksumURL": "https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b6.dmg.sha256",
+  "sha256": "5c0ca940f553dd49d4abcd13c3391fe8a64c613a1339d6edb7827167e6416237",
+  "releaseNotes": "Build 6 adds the synchronized local recording Library, automatic audio and transcript retention, optional paired translation, native single-file audio import, search and organization, recoverable Trash, shared text sizing, and major reliability and privacy hardening.",
+  "releaseStatus": "published",
+  "stagedAt": "2026-08-13",
+  "publishedAt": "2026-08-20",
   "minimumSystemVersion": "macOS 26.4"
 }

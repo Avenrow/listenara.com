@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>Download - Listenara</title>
-  <meta name="description" content="Download Listenara v1.0.0 (1) for Mac and buy a US$29 one-time personal license.">
+  <meta name="description" content="Download Listenara v1.0.0 (6) for Apple-silicon Macs and buy a US$29 one-time personal license.">
   <link rel="icon" href="assets/listenara-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -24,12 +25,19 @@
 
   <main class="page">
     <p class="eyebrow">Download</p>
-    <h1>Listenara v1.0.0 (1) for Mac.</h1>
+    <h1>Listenara v1.0.0 (6) for Mac.</h1>
     <p>Download the Mac trial. It includes 60 transcription minutes and translation.</p>
+
+    <section class="support-box">
+      <h2>New in Build 6</h2>
+      <p>After Stop, the saved-recording panel now offers recoverable whole-recording Trash with immediate Undo. Standard View-menu commands adjust transcript and translation text size consistently in Recorder and Library and remember the choice.</p>
+      <p>Build 6 also includes native single-file audio import, synchronized Library playback, and final reliability and interface refinements. AI integration remains optional, with no embedded provider or automatic upload.</p>
+    </section>
 
     <section class="support-box">
       <h2>Requirements</h2>
       <ul class="plain-list">
+        <li>Mac with Apple silicon (M1 or later).</li>
         <li>macOS 26.4 or later.</li>
         <li>Microphone, Speech Recognition, and System Audio permissions when prompted.</li>
       </ul>
@@ -43,15 +51,16 @@
 
     <section class="support-box">
       <h2>Trial Download</h2>
-      <p>Download the current Version 1.0.0 (1) DMG.</p>
+      <p>Version 1.0.0 (6) is the current verified release.</p>
       <label class="agreement">
         <input id="downloadAgreement" type="checkbox">
         <span>I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a> before downloading.</span>
       </label>
       <div class="actions">
-        <a id="downloadButton" class="button primary disabled" aria-disabled="true" data-download-url="https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b1.dmg">Download DMG</a>
+        <a id="downloadButton" class="button primary disabled" aria-disabled="true" data-release-ready="true" data-download-url="https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b6.dmg">Download DMG</a>
         <a class="button" href="releases.html">Release Notes</a>
       </div>
+      <p class="small-note">Artifact URL: <code>https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b6.dmg</code>. Checksum URL: <code>https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b6.dmg.sha256</code>. SHA-256: <code>5c0ca940f553dd49d4abcd13c3391fe8a64c613a1339d6edb7827167e6416237</code>.</p>
       <noscript>
         <p class="launch-note">JavaScript is required to confirm agreement before downloading. Email listenara.app@gmail.com for help.</p>
       </noscript>
@@ -73,7 +82,7 @@
 
     <section class="support-box">
       <h2>Opening the app</h2>
-      <p>This first direct-download release is not notarized yet. If macOS blocks the first launch, click OK, then approve Listenara in System Settings &gt; Privacy &amp; Security.</p>
+      <p>This direct-download release is intentionally not notarized. If macOS blocks the first launch, click OK, then approve Listenara in System Settings &gt; Privacy &amp; Security.</p>
       <a class="button" href="install.html">Install Instructions</a>
     </section>
 
@@ -106,10 +115,10 @@
       }
 
       function syncDownloadState() {
-        const agreed = downloadAgreement.checked;
-        downloadButton.classList.toggle("disabled", !agreed);
-        downloadButton.setAttribute("aria-disabled", agreed ? "false" : "true");
-        if (agreed) {
+        const enabled = downloadAgreement.checked && downloadButton.dataset.releaseReady === "true";
+        downloadButton.classList.toggle("disabled", !enabled);
+        downloadButton.setAttribute("aria-disabled", enabled ? "false" : "true");
+        if (enabled) {
           downloadButton.href = downloadButton.dataset.downloadUrl;
         } else {
           downloadButton.removeAttribute("href");
@@ -118,21 +127,30 @@
 
       downloadAgreement.addEventListener("change", syncDownloadState);
       downloadButton.addEventListener("click", (event) => {
-        if (!downloadAgreement.checked) {
+        if (!downloadAgreement.checked || downloadButton.dataset.releaseReady !== "true") {
           event.preventDefault();
-          downloadAgreement.focus();
+          if (!downloadAgreement.checked) downloadAgreement.focus();
         }
       });
       syncDownloadState();
 
       async function fetchJSON(path, options = {}) {
-        const response = await fetch(`${workerBaseURL}${path}`, {
-          ...options,
-          headers: {
-            "Content-Type": "application/json",
-            ...(options.headers || {})
-          }
-        });
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 15000);
+        let response;
+        try {
+          response = await fetch(`${workerBaseURL}${path}`, {
+            ...options,
+            credentials: "omit",
+            signal: controller.signal,
+            headers: {
+              "Content-Type": "application/json",
+              ...(options.headers || {})
+            }
+          });
+        } finally {
+          window.clearTimeout(timeout);
+        }
         const body = await response.json().catch(() => ({}));
         if (!response.ok) {
           throw new Error(body.message || "PayPal checkout is unavailable.");
@@ -191,12 +209,25 @@
             },
             onApprove: async (data) => {
               setStatus("Capturing payment...");
-              await fetchJSON("/paypal/capture-order", {
-                method: "POST",
-                body: JSON.stringify({ orderID: data.orderID })
-              });
-              window.listenaraStats?.track("paypal_success", { once: false });
-              setStatus("Payment complete. Check your email for your Listenara license key.", "success");
+              try {
+                const result = await fetchJSON("/paypal/capture-order", {
+                  method: "POST",
+                  body: JSON.stringify({ orderID: data.orderID })
+                });
+                if (result.paymentState !== "completed") {
+                  throw new Error("The completed payment could not be confirmed.");
+                }
+                window.listenaraStats?.track("paypal_success", { once: false });
+                if (result.deliveryState === "accepted") {
+                  setStatus("Payment complete. Your license email was accepted for delivery. Check your inbox.", "success");
+                } else {
+                  setStatus("Payment complete, but license email delivery is pending. Do not pay again; contact support if the email does not arrive.", "success");
+                }
+              } catch (error) {
+                console.error(error);
+                window.listenaraStats?.track("paypal_error", { once: false });
+                setStatus("We could not confirm the payment result. Do not pay again. Email listenara.app@gmail.com for help.", "error");
+              }
             },
             onCancel: () => {
               setStatus("Checkout canceled. No payment was taken.");

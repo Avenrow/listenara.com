@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>AI Integration - Listenara</title>
   <meta name="description" content="Use Listenara with Codex when you choose.">
   <link rel="icon" href="assets/listenara-icon.png">
@@ -25,15 +26,15 @@
   <main class="page">
     <p class="eyebrow">AI Integration</p>
     <h1>Use Listenara with Codex.</h1>
-    <p>Listenara works as a normal Mac app without AI. The optional AI skill tells Codex how to open Listenara, use the audio source you choose, and avoid reading transcript text unless you ask.</p>
+    <p>Listenara works as a normal Mac app without AI. The optional AI skill tells Codex how to open Listenara, use the audio source you choose, work with the local Library, and avoid reading transcript text unless you ask.</p>
 
     <section class="support-box">
       <h2>Open Listenara yourself</h2>
       <ol class="plain-list">
         <li>Install <code>Listenara.app</code> in Applications.</li>
         <li>Open <code>Listenara.app</code>.</li>
-        <li>Listenara opens its local preview and control page.</li>
-        <li>Choose Microphone or System Audio, then start when you are ready.</li>
+        <li>Listenara opens the Recorder in a native Mac window.</li>
+        <li>Choose Microphone or System Audio, then start when you are ready. Use Window → Show Library (⌘2) for retained recordings.</li>
       </ol>
     </section>
 
@@ -42,10 +43,13 @@
       <p>The skill is not required to use Listenara. It is recommended if you want Codex to open the preview and run the right local commands.</p>
       <ol class="plain-list">
         <li>Download and unzip the Listenara AI skills package.</li>
-        <li>For Codex, copy <code>codex/listenara</code> to your Codex skills folder, usually <code>~/.codex/skills/listenara</code>.</li>
+        <li>For Codex, copy <code>codex/skills/listenara</code> from the extracted package to your Codex skills folder, usually <code>~/.codex/skills/listenara</code>.</li>
         <li>Restart Codex if it does not detect new skills automatically.</li>
       </ol>
-      <a class="button" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-ai-skills.zip">Download AI Skills</a>
+      <div class="actions">
+        <a id="aiSkillsDownload" class="button" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b6-ai-skills.zip">Download AI Skills</a>
+        <a id="aiSkillsChecksum" class="button" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b6-ai-skills.zip.sha256">Verify Checksum</a>
+      </div>
     </section>
 
     <section class="support-box">
@@ -55,19 +59,22 @@
         <li><code>Start Listenara with microphone transcription.</code></li>
         <li><code>Start Listenara with system audio transcription.</code></li>
         <li><code>Start Listenara with system audio and translate to Arabic.</code></li>
+        <li><code>Show my recent Listenara Library recordings.</code></li>
+        <li><code>Tag this recording as coursework and archive it.</code></li>
+        <li><code>Propose corrections to this transcript.</code> Corrections require review before acceptance.</li>
         <li><code>Summarize my latest Listenara session.</code> Use this only when you want the assistant to read transcript text.</li>
       </ul>
     </section>
 
     <section class="support-box">
       <h2>What the skill does</h2>
-      <p>For <code>Run Listenara</code>, the skill tells Codex to run <code>listenara preview --json</code> and open the returned local preview URL inside the Codex browser or preview.</p>
-      <p>For recording, Codex should use microphone or system audio only after you ask for that source. It should not open Safari or Chrome automatically unless you ask.</p>
+      <p>For <code>Run Listenara</code>, the skill uses <code>listenara preview --json</code> for structured local discovery. Normal app use stays in native Recorder and Library windows; browser preview is optional.</p>
+      <p>For recording, Codex should use microphone or system audio only after you ask for that source. It can use declared local Library capabilities to list metadata, search, organize, archive, export, submit reviewable proposals, and create named artifacts.</p>
     </section>
 
     <section class="support-box">
       <h2>Privacy boundary</h2>
-      <p>Launching Listenara and opening the local preview keeps transcription and translation local on your Mac. If you ask Codex to read, summarize, rewrite, or transform transcript text, that text may enter the Codex chat context.</p>
+      <p>Launching Listenara, opening the local preview, and listing Library metadata keep content on your Mac. Listenara never automatically sends a recording to an AI service. If you ask Codex to read, summarize, rewrite, or transform transcript text, that text may enter the Codex chat context.</p>
     </section>
   </main>
 
