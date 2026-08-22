@@ -4,109 +4,136 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Release Notes - Listenara</title>
-  <meta name="description" content="Listenara release notes and direct-download version history.">
-  <link rel="icon" href="assets/listenara-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <title>Listenara Release Notes</title>
+  <meta name="description" content="Public Listenara release notes, dates, improvements, and version history.">
+  <link rel="canonical" href="https://listenara.com/releases.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Listenara">
+  <meta property="og:title" content="Listenara Release Notes">
+  <meta property="og:description" content="See what is new, improved, and fixed in public Listenara updates.">
+  <meta property="og:url" content="https://listenara.com/releases.html">
+  <meta property="og:image" content="https://listenara.com/assets/listenara-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Listenara Release Notes">
+  <meta name="twitter:description" content="See what is new, improved, and fixed in public Listenara updates.">
+  <meta name="twitter:image" content="https://listenara.com/assets/listenara-icon.png">
+  <link rel="icon" href="/assets/listenara-icon.png">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Listenara home">
-      <img src="assets/listenara-icon.png" alt="" width="34" height="34">
+    <a class="brand" href="/" aria-label="Listenara home">
+      <img src="/assets/listenara-icon.png" alt="" width="34" height="34">
       <span>Listenara</span>
     </a>
     <nav aria-label="Primary navigation">
-      <a href="download.html">Download</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="install.html">Install</a>
-      <a href="support.html">Support</a>
+      <a href="/">Overview</a>
+      <a href="/download.html">Download</a>
+      <a href="/install.html">Install</a>
+      <a href="/ai.html">Codex</a>
+      <a href="/releases.html" aria-current="page">Releases</a>
+      <a href="/support.html">Support</a>
     </nav>
   </header>
 
-  <main class="page">
+  <main id="main-content" class="page">
     <p class="eyebrow">Release Notes</p>
-    <h1>Listenara version history.</h1>
-    <p>The Download page points to the latest recommended build.</p>
+    <h1>What’s new in Listenara.</h1>
+    <p>The Download page shows the current release status and enables downloads only after artifact verification is complete.</p>
 
-    <section class="support-box">
-      <h2>Version 1.0.0 (6) — current release</h2>
-      <p>Build 6 adds the synchronized local recording Library, automatic audio and transcript retention, optional paired translation, native single-file audio import, search and organization, recoverable Trash, shared text sizing, and major reliability and privacy hardening.</p>
-      <ul class="plain-list">
-        <li>Adds <strong>Move to Trash</strong> to the post-Stop saved-recording panel, targeting the exact whole recording and offering immediate Undo.</li>
-        <li>Adds standard View-menu text-size commands that affect transcript and translation text only, share one setting across Recorder and Library, and persist between launches.</li>
-        <li>Retains native single-file audio import, synchronized Library playback, local processing, and protocol-v1 compatibility.</li>
-        <li>Targets Apple-silicon Macs running macOS 26.4 or later.</li>
-      </ul>
-    </section>
+    <article class="support-box release-entry" data-public-build="7">
+      <h2>Listenara 1.0.1 — <time datetime="2026-08-22">August 22, 2026</time></h2>
+      <p class="release-meta">Current public update · Build 7</p>
+      <p>Listenara 1.0.1 is easier to install and verify, adds a clearer and safer Codex setup guide, and improves release and privacy guidance while keeping existing Libraries and licenses compatible.</p>
+      <div class="release-groups">
+        <section aria-labelledby="release-7-new">
+          <h3 id="release-7-new">New</h3>
+          <ul class="plain-list">
+            <li>A task-focused Codex guide covering installation, verification, a safe first prompt, common workflows, updates, removal, and troubleshooting.</li>
+            <li>Privacy-safe Recorder and Library examples that show the product without using customer recordings or transcripts.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="release-7-improved">
+          <h3 id="release-7-improved">Improved</h3>
+          <ul class="plain-list">
+            <li>A more predictable drag-to-Applications install, with clearer app information in Finder and macOS.</li>
+            <li>More precise first-open guidance for the ad-hoc-signed, non-notarized app.</li>
+            <li>Clearer customer release notes, privacy boundaries, and technical verification information.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="release-7-fixed">
+          <h3 id="release-7-fixed">Fixed</h3>
+          <ul class="plain-list">
+            <li>Outdated Codex skill installation guidance and inconsistent version and privacy wording.</li>
+            <li>Download buttons now stay unavailable until the exact app and AI packages have passed release verification.</li>
+          </ul>
+        </section>
+      </div>
+      <p class="small-note">Requires an Apple-silicon Mac running macOS 26.4 or later.</p>
+    </article>
 
-    <section class="support-box">
-      <h2>Version 1.0.0 (5) — superseded before publication</h2>
-      <p>Build 5 adds a native single-file Import Audio workflow that privately copies authorized audio, transcribes it on-device, optionally translates it, and adds it to the Library without expanding the Library’s viewer-focused interface.</p>
-      <ul class="plain-list">
-        <li>Adds native <strong>File → Import Audio…</strong> for one authorized audio file at a time, with a filename-based title, optional description, and the Recorder's current transcription and translation choices.</li>
-        <li>Copies imported audio into private Library storage, then uses on-device Apple Speech and optional local Apple Translation without exposing the original path through the Library web view or local API.</li>
-        <li>Shows simple Waiting, Transcribing, and Translating progress in the read-only Library and retains failed items for Retry Import or Trash.</li>
-        <li>Keeps the Library viewer-focused with no import toolbar or Imported category; advanced batch audio import and portable <code>.listenara</code> package import remain compatibility CLI/API workflows.</li>
-        <li>Gives live recording priority over imported-audio recognition while preserving safe import pause, requeue, and resume behavior.</li>
-      </ul>
-    </section>
+    <article class="support-box release-entry" data-public-build="6">
+      <h2>Listenara 1.0.0 — <time datetime="2026-08-20">August 20, 2026</time></h2>
+      <p class="release-meta">Previous public update · Build 6</p>
+      <p>Listenara 1.0.0 adds a synchronized local recording Library, automatic audio and transcript retention, optional paired translation, single-file audio import, search and organization, recoverable Trash, shared text sizing, and reliability and privacy improvements.</p>
+      <div class="release-groups">
+        <section aria-labelledby="release-6-new">
+          <h3 id="release-6-new">New</h3>
+          <ul class="plain-list">
+            <li>A synchronized local Library for retained audio, timestamped transcription, and optional paired translation.</li>
+            <li>Native <strong>File → Import Audio…</strong> for one authorized audio file at a time.</li>
+            <li>Search, tags, collections, favorites, readable exports, and 30-day recoverable Trash.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="release-6-improved">
+          <h3 id="release-6-improved">Improved</h3>
+          <ul class="plain-list">
+            <li>Recorder and Library now share persistent transcript and translation text sizing.</li>
+            <li>The post-Stop panel can move the exact saved recording to Trash and immediately undo the action.</li>
+            <li>Optional Codex workflows can use structured local Library capabilities for organization, proposals, and visible artifacts.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="release-6-fixed">
+          <h3 id="release-6-fixed">Fixed</h3>
+          <ul class="plain-list">
+            <li>Stronger startup, recovery, import, playback, sleep handling, and local protocol reliability.</li>
+            <li>Additional privacy hardening keeps private paths and transcript content out of metadata-only agent responses.</li>
+          </ul>
+        </section>
+      </div>
+      <p class="small-note">Requires an Apple-silicon Mac running macOS 26.4 or later.</p>
+    </article>
 
-    <section class="support-box">
-      <h2>Version 1.0.0 (4) — superseded before publication</h2>
-      <p>Adds a synchronized recording Library with automatic audio and transcript retention, local organization, playback, whole-recording export and Trash, plus structured optional AI workflows.</p>
-      <ul class="plain-list">
-        <li>Adds separate native Recorder and Library windows; Stop now retains audio and transcription together, plus translation when requested.</li>
-        <li>Adds a read-only synchronized viewer with seekable playback, search, tags, collections, favorites, batch actions, whole-recording export, and 30-day recoverable Trash.</li>
-        <li>Keeps title and optional description editable without exposing transcript or translation editing in the human Library.</li>
-        <li>Adds optional advanced local-agent interfaces for imports, portable <code>.listenara</code> packages, proposals, and named artifacts.</li>
-        <li>Keeps processing and storage local with no cloud sync, account, app analytics, embedded AI provider, or automatic session upload.</li>
-      </ul>
-    </section>
+    <article class="support-box release-entry" data-public-build="1">
+      <h2>Initial public release — <time datetime="2026-06-15">June 15, 2026</time></h2>
+      <p class="release-meta">Listenara 1.0.0 · Build 1</p>
+      <div class="release-groups">
+        <section aria-labelledby="release-1-new">
+          <h3 id="release-1-new">New</h3>
+          <ul class="plain-list">
+            <li>Live local transcription and translation for authorized microphone and system audio.</li>
+            <li>A 60-minute trial and a US$29 one-time personal license for up to 3 personal Macs.</li>
+            <li>Optional local Codex integration, update notifications, license activation, and build-specific DMG downloads.</li>
+          </ul>
+        </section>
+      </div>
+      <p class="small-note">Source: <a href="https://github.com/Avenrow/listenara.com/releases/tag/v1.0.0">public v1.0.0 release record</a>.</p>
+    </article>
 
-    <section class="support-box">
-      <h2>Version 1.0.0 (3) — superseded before publication</h2>
-      <p>Adds the native app window, deterministic local-server readiness, and the versioned local-agent protocol.</p>
-      <ul class="plain-list">
-        <li>Opens Listenara's local HTML interface inside a native Mac window instead of launching the default browser.</li>
-        <li>Waits for the authenticated localhost server to become ready and recovers stale or stopped preview state.</li>
-        <li>Adds protocol-version and capability discovery for Codex and other authorized local agents.</li>
-        <li>Strengthens local endpoint authentication, privacy-safe metadata, release checks, and payment Worker validation.</li>
-      </ul>
-    </section>
-
-    <section class="support-box">
-      <h2>Version 1.0.0 (2) — superseded before publication</h2>
-      <p>Browser preview reliability update.</p>
-      <ul class="plain-list">
-        <li>Fixes browser preview startup and refresh stalls caused by slow or denied local Keychain license checks.</li>
-        <li>Keeps explicit license activation and license status checks on the normal license path.</li>
-      </ul>
-    </section>
-
-    <section class="support-box">
-      <h2>Version 1.0.0 (1)</h2>
-      <p>First final direct-download build.</p>
-      <ul class="plain-list">
-        <li>Live transcription and translation for microphone and system audio.</li>
-        <li>60-minute trial and US$29 one-time personal license.</li>
-        <li>Local-first app with optional AI integration.</li>
-        <li>Listenara can notify users when a newer public version or build is published.</li>
-        <li>The activation dialog accepts a pasted license key directly.</li>
-        <li>Release assets use build-specific DMG filenames.</li>
-      </ul>
-    </section>
+    <p class="policy-note">This history lists public downloads only. Internal development builds that were never published are intentionally omitted.</p>
   </main>
 
   <footer>
     <span>Listenara by Avenrow Labs</span>
     <nav aria-label="Footer navigation">
-      <a href="ai.html">AI</a>
-      <a href="releases.html">Releases</a>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="support.html">Support</a>
+      <a href="/ai.html">Codex</a>
+      <a href="/releases.html" aria-current="page">Releases</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/support.html">Support</a>
     </nav>
   </footer>
-  <script src="stats.js"></script>
+  <script src="/stats.js"></script>
 </body>
 </html>

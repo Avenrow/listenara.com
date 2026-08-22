@@ -9,11 +9,11 @@ Static GitHub Pages site for `https://listenara.com`.
 - Porkbun DNS: apex `A` records and the `www` CNAME point to GitHub Pages.
 - HTTPS: `https://listenara.com` is served with HTTPS enforcement.
 - HTTP: `http://listenara.com` redirects to HTTPS.
-- Current release: `Listenara v1.0.0 (6)`, published on 2026-08-20.
-- The DMG, checksum, and AI skills controls use the exact verified Build 6
-  release URLs.
-- The verified DMG SHA-256 is
-  `5c0ca940f553dd49d4abcd13c3391fe8a64c613a1339d6edb7827167e6416237`.
+- Current release: Listenara 1.0.1 (Build 7), published on 2026-08-22.
+- The manifest and customer pages contain the verified release URLs and DMG
+  checksum.
+- Previous verified public release: `Listenara 1.0.0 (Build 6)`, published on
+  2026-08-20.
 
 ## Publish Source
 
@@ -21,17 +21,24 @@ Static GitHub Pages site for `https://listenara.com`.
 - Maintain the separate public website repository at `Avenrow/listenara.com`.
 - Copy only this `site/` folder's allowlisted contents into that repository.
 
-Before exporting, run the deterministic local release gates:
+Validate source and customer metadata with:
 
 ```bash
-scripts/check-release-consistency.sh --require-artifact
+scripts/check-release-consistency.sh
+```
+
+Run the local artifact gates before publication or export:
+
+```bash
+scripts/check-release-consistency.sh --require-local-artifact
 scripts/check-release-artifacts.sh .build/release
 ```
 
 The gates compare the app's release metadata with `latest.json`, public release
-copy, artifact URLs, and local site links. They also verify the DMG and AI ZIP
-against their checksum sidecars, inspect the app bundle and package inventory,
-and require clean source provenance. Neither command makes a network request.
+copy, artifact state, and local site links. Once artifacts exist, they also
+verify the DMG and AI ZIP against their checksum sidecars, inspect package
+inventory and permissions, and require clean source provenance. These local
+commands do not publish the site.
 
 The AI ZIP manifest must name the candidate repository's current Git `HEAD`,
 declare `sourceTree: clean`, and contain the exact skill files from that commit.
@@ -39,25 +46,43 @@ Dirty-worktree diagnostic mode is not valid publication evidence.
 
 The public website inventory is:
 
-- `CNAME` with `listenara.com`
 - `.nojekyll`
-- `index.html`
-- `privacy.html`
-- `ai.html`
-- `support.html`
-- `install.html`
-- `terms.html`
-- `download.html`
-- `releases.html`
-- `latest.json`
 - `404.html`
+- `CNAME`
+- `README.md`
+- `ai.html`
+- `assets/library-synthetic.png`
 - `assets/listenara-icon.png`
+- `assets/recorder-idle.png`
+- `download.html`
+- `index.html`
+- `install.html`
+- `latest.json`
+- `privacy.html`
+- `releases.html`
+- `robots.txt`
+- `sitemap.xml`
+- `stats.js`
+- `styles.css`
+- `support.html`
+- `terms.html`
 
-Export only the verified public files:
+Release history lists only builds customers could download; internal
+development builds that were never published are omitted. Public entries lead
+with the marketing version and release date, show the build as secondary
+support metadata, and group notes under `New`, `Improved`, and `Fixed` when
+those groups apply.
+
+Export the exact release only after the manifest is `published` and all
+artifact gates pass:
 
 ```bash
-scripts/export-public-site.sh ../listenara.com
+scripts/export-public-site.sh /path/to/listenara.com
 ```
+
+The exporter has one current-candidate workflow. It requires clean source,
+verifies the exact local DMG/checksum and AI ZIP/checksum, stages only the
+allowlisted site files, and refuses an unsafe or dirty destination.
 
 Then review the destination before publishing:
 
@@ -91,13 +116,17 @@ AAAA   @      2606:50c0:8003::153
 
 ## Release Assets
 
-The current release uses these four GitHub Release assets:
+Build 7 uses these four verified assets:
 
-- `Listenara-v1.0.0-b6.dmg`
-- `Listenara-v1.0.0-b6.dmg.sha256`
-- `Listenara-v1.0.0-b6-ai-skills.zip`
-- `Listenara-v1.0.0-b6-ai-skills.zip.sha256`
+- `Listenara-v1.0.1-b7.dmg`
+- `Listenara-v1.0.1-b7.dmg.sha256`
+- `Listenara-v1.0.1-b7-ai-skills.zip`
+- `Listenara-v1.0.1-b7-ai-skills.zip.sha256`
+
+Public export requires those exact artifacts to pass verification and the
+published release date to be recorded.
 
 The app source, payment Worker source, signing keys, customer information,
 transcripts, saved sessions, and local build files are not part of the public
-website repository.
+website repository. Build 7 does not change or deploy the existing payment,
+licensing, delivery, or dashboard Worker.

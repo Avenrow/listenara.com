@@ -4,83 +4,113 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Privacy - Listenara</title>
-  <meta name="description" content="Listenara privacy summary for local Mac transcription and translation.">
-  <link rel="icon" href="assets/listenara-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <title>Listenara Privacy Policy</title>
+  <meta name="description" content="How Listenara keeps recordings local, what limited online requests occur, and how website, payment, and support data are handled.">
+  <link rel="canonical" href="https://listenara.com/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Listenara">
+  <meta property="og:title" content="Listenara Privacy Policy">
+  <meta property="og:description" content="Learn what stays on your Mac and what limited online data Listenara processes.">
+  <meta property="og:url" content="https://listenara.com/privacy.html">
+  <meta property="og:image" content="https://listenara.com/assets/listenara-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Listenara Privacy Policy">
+  <meta name="twitter:description" content="Learn what stays on your Mac and what limited online data Listenara processes.">
+  <meta name="twitter:image" content="https://listenara.com/assets/listenara-icon.png">
+  <link rel="icon" href="/assets/listenara-icon.png">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Listenara home">
-      <img src="assets/listenara-icon.png" alt="" width="34" height="34">
+    <a class="brand" href="/" aria-label="Listenara home">
+      <img src="/assets/listenara-icon.png" alt="" width="34" height="34">
       <span>Listenara</span>
     </a>
     <nav aria-label="Primary navigation">
-      <a href="download.html">Download</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="install.html">Install</a>
-      <a href="support.html">Support</a>
+      <a href="/">Overview</a>
+      <a href="/download.html">Download</a>
+      <a href="/install.html">Install</a>
+      <a href="/ai.html">Codex</a>
+      <a href="/releases.html">Releases</a>
+      <a href="/support.html">Support</a>
     </nav>
   </header>
 
-  <main class="page">
+  <main id="main-content" class="page">
     <p class="eyebrow">Privacy</p>
-    <h1>Audio and transcripts stay on your Mac.</h1>
-    <p>Listenara is provided by Avenrow Labs. It records, transcribes, translates, stores, and exports on your Mac.</p>
+    <h1>Your recordings stay on your Mac.</h1>
+    <p>Listenara is provided by Avenrow Labs. This policy explains the local app boundary and the limited data used for the website, payments, licensing, and support.</p>
     <p class="small-note">Effective August 20, 2026.</p>
 
     <section class="support-box">
-      <h2>What stays local</h2>
+      <h2>Recording and Library data</h2>
       <ul class="plain-list">
-        <li>Transcription and translation use local Apple frameworks on your Mac.</li>
-        <li>The app does not send audio to a cloud transcription service.</li>
-        <li>No account sign-in is required.</li>
-        <li>No analytics are built into the app.</li>
-        <li>The Recorder, Library, optional browser preview, and private search index run only on your Mac.</li>
-        <li>Library recordings are not synced or uploaded automatically.</li>
+        <li>Transcription and translation use Apple frameworks on your Mac.</li>
+        <li>Listenara does not send audio to a cloud transcription service.</li>
+        <li>The app requires no account and includes no app analytics.</li>
+        <li>The Recorder, Library, optional local browser preview, and private search index run on your Mac.</li>
+        <li>Audio, transcripts, translations, imports, Library organization, and exports are not synced or uploaded automatically.</li>
       </ul>
+      <p>When you stop a live recording, Listenara keeps its audio and transcription together, plus translation when requested. <strong>File → Import Audio…</strong> copies one selected authorized file into private Library storage and processes it locally. The original source path is not exposed through the Library web view or local API.</p>
+    </section>
+
+    <section class="support-box">
+      <h2>Optional Codex workflows</h2>
+      <p>Listenara does not contain an AI provider or automatically send recordings, transcripts, revisions, or artifacts to one. Library metadata excludes transcript content by default, but a metadata request can still place titles, descriptions, tags, dates, language labels, and recording IDs in the AI chat context. Treat that information as potentially sensitive. Proposed corrections require your review before acceptance.</p>
+      <p>If you ask Codex to read, summarize, rewrite, correct, or otherwise transform transcript text, that requested text may enter the Codex chat context. Review the privacy terms for the service and avoid sending sensitive content unless you intend to use that external workflow.</p>
+    </section>
+
+    <section class="support-box">
+      <h2>App update and license requests</h2>
+      <p>Listenara may check for a newer public release. When you activate a paid key, it sends the license key, a derived device-bound hash, the app version, and the platform to the license service. These requests do not include audio, transcripts, saved recordings, exports, device names, or raw hardware identifiers.</p>
+      <p>After successful activation, ordinary paid offline transcription uses a locally verified receipt and does not require another online license check.</p>
     </section>
 
     <section class="support-box">
       <h2>Website statistics</h2>
-      <p>The Listenara website records approximate first-party aggregate counts such as page views, download clicks, and checkout status. Listenara's application-level counters do not use cookies, store IP addresses, track unique visitors, or collect audio, transcripts, saved sessions, license keys, or local device names. GitHub and Cloudflare may still process ordinary request metadata such as IP address and user agent under their own service policies.</p>
+      <p>The Listenara website records approximate first-party aggregate counts, such as page views, download clicks, and checkout status. Listenara’s counters do not use cookies, store IP addresses, track unique visitors, or collect audio, transcripts, saved recordings, license keys, or local device names.</p>
+      <p>GitHub and Cloudflare may process ordinary request metadata, such as an IP address and user agent, under their own policies.</p>
     </section>
 
     <section class="support-box">
-      <h2>Limited online requests</h2>
-      <p>Listenara may check for app updates. It also contacts the license server once when you activate a paid key. These requests do not send audio, transcripts, saved sessions, or exports.</p>
-      <p>After activation, transcription does not require another online license check.</p>
+      <h2>Payments, delivery, and buyer support</h2>
+      <h3>Service providers</h3>
+      <p>PayPal processes payment, buyer, and order details and remains authoritative for captures, refunds, disputes, and chargebacks. Resend receives the destination email, buyer name when available, and license email contents. Cloudflare hosts the payment and license service. GitHub hosts the website and release downloads. These providers may process data outside your country under their own privacy terms.</p>
+      <p>Listenara 1.0.1 (Build 7) does not change or redeploy this payment, licensing, delivery, or dashboard service.</p>
+
+      <h3>Operational license records</h3>
+      <p>The payment and license service stores PayPal order and event identifiers, a Listenara license ID, delivery and activation state, timestamps, a one-way hash of the purchase email, and anonymous activation hashes. Activation-reset audit records use a fixed reason category and do not contain operator notes, customer email, license keys, or device hashes.</p>
+
+      <h3>Buyer registry</h3>
+      <p>A separate encrypted registry records completed PayPal purchases processed after the feature is deployed. It stores the buyer’s PayPal name when provided, normalized email address, PayPal purchase date, and an optional internal support note. The authenticated private buyer dashboard normally provides access to this information.</p>
+      <p>The registry does not automatically reconstruct older purchases and excludes manual or support-issued licenses, so historical coverage may be incomplete. A registry entry supports purchase and license service; it does not subscribe anyone to marketing or establish marketing consent. Names, full emails, and notes are excluded from aggregate website statistics, privacy-minimized license metrics, unencrypted storage keys or metadata, public and health responses, and application logs.</p>
+
+      <h3>Pending delivery recovery</h3>
+      <p>While a license email is pending, protected delivery state may retain the destination email and generated key so the same purchase can be retried without another charge. Those raw values are removed after the email provider accepts delivery or within seven days at the latest; only privacy-safe blocked-delivery metadata remains after expiry.</p>
+      <p>An authorized retry may refetch an order-linked purchase from PayPal or resubmit a verified manual delivery, regenerating the same license identity without capturing payment again. Delivery retries use a stable provider idempotency reference. If acceptance remains uncertain after the provider’s idempotency window, support must verify non-acceptance before authorizing another delivery attempt.</p>
+
+      <h3>Retention and notes</h3>
+      <p>The buyer registry currently has no automatic expiry or dashboard deletion control. Its name, email, purchase date, and internal support note remain until a protected deletion and retention process removes them. Notes should contain only the minimum support or business context needed and must not contain payment credentials, license keys, or unrelated sensitive information. Aggregate counters are kept only while useful for site operations.</p>
     </section>
 
     <section class="support-box">
-      <h2>Library and AI control</h2>
-      <p>Listenara automatically retains live audio and transcription together after Stop, plus translation when requested. Native <strong>File → Import Audio…</strong> copies one selected audio file into private Library storage, transcribes it on-device, and optionally translates it. The original source path is not sent through the Library web view or local API.</p>
-      <p>The human Library lets you view, organize, export, restore, or delete the whole recording rather than removing individual components. It has no import toolbar or Imported category.</p>
-      <p>AI integration is explicit. Library metadata does not include transcript text by default, corrections require review before acceptance, and Listenara does not include an AI provider or automatically send recordings, imports, transcripts, revisions, or artifacts outside your Mac.</p>
-    </section>
-
-    <section class="support-box">
-      <h2>Payment boundary</h2>
-      <p>Cloudflare hosts the payment and license service. Its operational records store PayPal order/event identifiers, a Listenara license ID, delivery and activation state, timestamps, a one-way hash of the purchase email, and anonymous activation hashes.</p>
-      <p>A separate encrypted buyer registry records completed PayPal purchases processed after this feature is deployed. It stores the buyer's PayPal name when provided, normalized full email address, PayPal purchase date, and an optional note editable by the owner. Only the authenticated private buyer dashboard normally exposes this information. Names, full emails, and notes are not copied into aggregate website statistics, the privacy-minimized license dashboard data, unencrypted storage keys or metadata, public or health responses, or application logs.</p>
-      <p>The buyer registry does not automatically reconstruct older purchases and excludes manual or support-issued licenses, so its historical coverage may be incomplete. It is retained for purchase and license support and ordinary business records. A registry entry does not subscribe a buyer to marketing or establish marketing consent.</p>
-      <p>While delivery is pending, a protected coordinator separately retains the destination email and generated key so the same purchase can be retried without charging again. Those raw recovery values are removed when the email provider accepts delivery or after seven days at the latest; an alarm and each later request enforce that deadline. After expiry, only privacy-safe blocked-delivery metadata remains. An authorized retry may refetch an order-linked purchase from PayPal, or resubmit a verified manual delivery, and regenerate the same license identity without capturing payment again. Delivery retries reuse a stable provider idempotency reference. If acceptance remains unknown after the provider's 24-hour idempotency window, support must verify non-acceptance before explicitly authorizing a new delivery attempt. Activation-reset audit records contain only a fixed reason category, not operator-entered notes, customer email, a license key, or device hashes. Buyer notes exist only in the separate encrypted registry.</p>
-      <p>PayPal processes payment, buyer, and order details and remains authoritative for captures, refunds, disputes, and chargebacks. Resend receives the destination email, buyer name when available, and license email contents. GitHub hosts the website and release downloads. These providers may process data outside your country under their own privacy terms.</p>
-      <p>The buyer registry currently has no automatic expiry or dashboard deletion control; its name, email, purchase date, and owner note remain until a protected deletion and retention process removes them. Notes should contain only the minimum support or business context needed and should not contain payment credentials, license keys, or unrelated sensitive information. Aggregate counters are kept only while useful for site operations.</p>
-      <p>To request access, correction, or deletion of Listenara-controlled online data, email <a href="mailto:listenara.app@gmail.com">listenara.app@gmail.com</a> from the purchase email address with the minimum purchase or license identifier needed. Some financial, security, dispute, and legal records may need to be retained. Deleting a Listenara buyer-registry record does not automatically delete provider-controlled copies governed by each provider's retention rules.</p>
+      <h2>Your requests</h2>
+      <p>To request access, correction, or deletion of Listenara-controlled online data, email <a href="mailto:listenara.app@gmail.com">listenara.app@gmail.com</a> from the purchase email address and include only the minimum purchase or license identifier needed.</p>
+      <p>Some financial, security, dispute, and legal records may need to be retained. Deleting a Listenara buyer-registry entry does not automatically delete copies controlled by PayPal, Resend, Cloudflare, GitHub, or another provider under its own retention policy.</p>
     </section>
   </main>
 
   <footer>
     <span>Listenara by Avenrow Labs</span>
     <nav aria-label="Footer navigation">
-      <a href="ai.html">AI</a>
-      <a href="releases.html">Releases</a>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="support.html">Support</a>
+      <a href="/ai.html">Codex</a>
+      <a href="/releases.html">Releases</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html" aria-current="page">Privacy</a>
+      <a href="/support.html">Support</a>
     </nav>
   </footer>
-  <script src="stats.js"></script>
+  <script src="/stats.js"></script>
 </body>
 </html>

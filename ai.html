@@ -4,90 +4,198 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>AI Integration - Listenara</title>
-  <meta name="description" content="Use Listenara with Codex when you choose.">
-  <link rel="icon" href="assets/listenara-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <title>Use Listenara with Codex</title>
+  <meta name="description" content="Install the optional Listenara skill for Codex, verify it, and use safe local workflows for meetings, language study, corrections, organization, and exports.">
+  <link rel="canonical" href="https://listenara.com/ai.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Listenara">
+  <meta property="og:title" content="Use Listenara with Codex">
+  <meta property="og:description" content="Turn authorized Listenara recordings into meeting notes, study materials, reviewable corrections, and exports when you choose.">
+  <meta property="og:url" content="https://listenara.com/ai.html">
+  <meta property="og:image" content="https://listenara.com/assets/listenara-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Use Listenara with Codex">
+  <meta name="twitter:description" content="Install and use the optional Listenara skill for safe local Codex workflows.">
+  <meta name="twitter:image" content="https://listenara.com/assets/listenara-icon.png">
+  <link rel="icon" href="/assets/listenara-icon.png">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Listenara home">
-      <img src="assets/listenara-icon.png" alt="" width="34" height="34">
+    <a class="brand" href="/" aria-label="Listenara home">
+      <img src="/assets/listenara-icon.png" alt="" width="34" height="34">
       <span>Listenara</span>
     </a>
     <nav aria-label="Primary navigation">
-      <a href="download.html">Download</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="install.html">Install</a>
-      <a href="support.html">Support</a>
+      <a href="/">Overview</a>
+      <a href="/download.html">Download</a>
+      <a href="/install.html">Install</a>
+      <a href="/ai.html" aria-current="page">Codex</a>
+      <a href="/releases.html">Releases</a>
+      <a href="/support.html">Support</a>
     </nav>
   </header>
 
-  <main class="page">
-    <p class="eyebrow">AI Integration</p>
-    <h1>Use Listenara with Codex.</h1>
-    <p>Listenara works as a normal Mac app without AI. The optional AI skill tells Codex how to open Listenara, use the audio source you choose, work with the local Library, and avoid reading transcript text unless you ask.</p>
+  <main id="main-content" class="page">
+    <p class="eyebrow">Optional Codex Skill</p>
+    <h1>Turn recordings into useful work.</h1>
+    <p>Listenara works fully as a Mac app without AI. Add the optional skill when you want Codex to help with your local Library, using only the recording content you choose.</p>
 
-    <section class="support-box">
-      <h2>Open Listenara yourself</h2>
-      <ol class="plain-list">
-        <li>Install <code>Listenara.app</code> in Applications.</li>
-        <li>Open <code>Listenara.app</code>.</li>
-        <li>Listenara opens the Recorder in a native Mac window.</li>
-        <li>Choose Microphone or System Audio, then start when you are ready. Use Window → Show Library (⌘2) for retained recordings.</li>
-      </ol>
-    </section>
-
-    <section class="support-box">
-      <h2>Add the optional AI skill</h2>
-      <p>The skill is not required to use Listenara. It is recommended if you want Codex to open the preview and run the right local commands.</p>
-      <ol class="plain-list">
-        <li>Download and unzip the Listenara AI skills package.</li>
-        <li>For Codex, copy <code>codex/skills/listenara</code> from the extracted package to your Codex skills folder, usually <code>~/.codex/skills/listenara</code>.</li>
-        <li>Restart Codex if it does not detect new skills automatically.</li>
-      </ol>
-      <div class="actions">
-        <a id="aiSkillsDownload" class="button" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b6-ai-skills.zip">Download AI Skills</a>
-        <a id="aiSkillsChecksum" class="button" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.0/Listenara-v1.0.0-b6-ai-skills.zip.sha256">Verify Checksum</a>
+    <section class="support-box" aria-labelledby="outcomes-heading">
+      <h2 id="outcomes-heading">What you can do</h2>
+      <div class="card-grid">
+        <article>
+          <h3>Find and organize</h3>
+          <p>Search Library metadata, find a recording by title, add tags or collections, and archive finished work.</p>
+        </article>
+        <article>
+          <h3>Prepare meeting follow-up</h3>
+          <p>Turn an authorized transcript into decisions, action items, open questions, or a follow-up draft.</p>
+        </article>
+        <article>
+          <h3>Build study material</h3>
+          <p>Create vocabulary tables, shadowing practice, cloze prompts, subtitle files, or Anki-ready CSV from lawful material.</p>
+        </article>
+        <article>
+          <h3>Review and export</h3>
+          <p>Propose corrections without overwriting accepted text, then export readable Markdown, SRT, VTT, or a portable Listenara package.</p>
+        </article>
       </div>
     </section>
 
     <section class="support-box">
-      <h2>What to type in Codex</h2>
-      <ul class="plain-list prompt-list">
-        <li><code>Run Listenara.</code> Opens the local preview and control page. It should not start recording.</li>
-        <li><code>Start Listenara with microphone transcription.</code></li>
-        <li><code>Start Listenara with system audio transcription.</code></li>
-        <li><code>Start Listenara with system audio and translate to Arabic.</code></li>
-        <li><code>Show my recent Listenara Library recordings.</code></li>
-        <li><code>Tag this recording as coursework and archive it.</code></li>
-        <li><code>Propose corrections to this transcript.</code> Corrections require review before acceptance.</li>
-        <li><code>Summarize my latest Listenara session.</code> Use this only when you want the assistant to read transcript text.</li>
+      <h2>Before you install the skill</h2>
+      <ul class="plain-list">
+        <li>Install <code>Listenara.app</code> in your Applications folder and open it once.</li>
+        <li>Use a current Codex app or CLI release that supports personal skills.</li>
+        <li>Only use recordings you own, created yourself, are authorized to access, or have permission to record or transcribe.</li>
       </ul>
+      <p>The skill is an instruction package. It does not add an AI provider to Listenara and does not upload your Library automatically.</p>
     </section>
 
     <section class="support-box">
-      <h2>What the skill does</h2>
-      <p>For <code>Run Listenara</code>, the skill uses <code>listenara preview --json</code> for structured local discovery. Normal app use stays in native Recorder and Library windows; browser preview is optional.</p>
-      <p>For recording, Codex should use microphone or system audio only after you ask for that source. It can use declared local Library capabilities to list metadata, search, organize, archive, export, submit reviewable proposals, and create named artifacts.</p>
+      <h2>Install the Listenara skill</h2>
+      <p>The verified skill package for Listenara 1.0.1 (Build 7) is available below.</p>
+      <ol class="plain-list">
+        <li>Download and unzip the Listenara AI skills package.</li>
+        <li>Open Terminal and run the two commands below. They create your personal skills folder if needed, then open it in Finder.</li>
+        <li>In the extracted package, open <code>codex/skills</code>, then copy the complete <code>listenara</code> folder into the Finder window. The final file should be <code>$HOME/.agents/skills/listenara/SKILL.md</code>.</li>
+        <li>If a <code>listenara</code> folder is already there, close Codex, move the old folder to a backup location or Trash, and then copy in the complete replacement folder. Do not merge files from different versions.</li>
+        <li>Open Codex. If Listenara does not appear automatically, restart Codex.</li>
+      </ol>
+      <pre class="command-block"><code>mkdir -p "$HOME/.agents/skills"
+open "$HOME/.agents/skills"</code></pre>
+      <p><code>$HOME</code> means your Mac home folder. You do not need to change your shell <code>PATH</code>.</p>
+      <p>For the shared discovery locations and invocation rules, see the <a href="https://learn.chatgpt.com/docs/build-skills">official OpenAI skill documentation</a>.</p>
+      <div class="actions">
+        <a id="aiSkillsDownload" class="button" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7-ai-skills.zip">Download AI Skills</a>
+        <a id="aiSkillsChecksum" class="button" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7-ai-skills.zip.sha256">Verify Checksum</a>
+      </div>
+      <details class="technical-details">
+        <summary>Verify the AI skills download</summary>
+        <p>Download both the ZIP and its checksum file to the same folder, then run:</p>
+        <pre><code>cd "$HOME/Downloads"
+shasum -a 256 -c Listenara-v1.0.1-b7-ai-skills.zip.sha256</code></pre>
+        <p>A successful check prints <code>Listenara-v1.0.1-b7-ai-skills.zip: OK</code>.</p>
+      </details>
+    </section>
+
+    <section class="support-box">
+      <h2>Verify the skill</h2>
+      <ol class="plain-list">
+        <li>In Codex, open the skills list with <code>/skills</code> and confirm that Listenara appears.</li>
+        <li>You can also invoke it directly by starting a prompt with <code>$listenara</code>.</li>
+        <li>Try the safe first prompt below. It opens Listenara without permission to start recording.</li>
+      </ol>
+      <p class="policy-note"><code>$listenara Open Listenara. Do not start a recording.</code></p>
+      <p>Opening Listenara is never recording consent. A microphone or system-audio recording starts only after you explicitly request that source.</p>
+    </section>
+
+    <section class="support-box">
+      <h2>Prompts for common tasks</h2>
+      <h3>Browse and organize without transcript content</h3>
+      <ul class="plain-list prompt-list">
+        <li><code>$listenara Show my ten most recent recordings using metadata only.</code></li>
+        <li><code>$listenara Find the recording titled “Weekly review” and add the tags planning and follow-up.</code></li>
+        <li><code>$listenara Archive the recording titled “Completed lecture” after you confirm the exact match.</code></li>
+      </ul>
+
+      <h3>Meetings and action items</h3>
+      <ul class="plain-list prompt-list">
+        <li><code>$listenara Summarize my recording titled “Project planning” into decisions, action items, owners, and open questions.</code></li>
+        <li><code>$listenara Draft a concise follow-up email from the recording titled “Client kickoff.” If more than one item matches, show metadata and ask me to choose before reading transcript text.</code></li>
+      </ul>
+
+      <h3>Language study</h3>
+      <ul class="plain-list prompt-list">
+        <li><code>$listenara Turn “Weekly language practice” into a vocabulary table, example sentences, and five cloze prompts with timestamps.</code></li>
+        <li><code>$listenara Export the recording titled “Pronunciation practice” as VTT and create a short shadowing exercise. Confirm the exact match first.</code></li>
+      </ul>
+
+      <h3>Reviewable corrections</h3>
+      <ul class="plain-list prompt-list">
+        <li><code>$listenara Propose corrections to “Interview practice” without changing the accepted transcript. Show me the proposal for review.</code></li>
+      </ul>
+      <p>Meeting, study, and correction prompts require Codex to read transcript text. Use them only when you want that content in the Codex context.</p>
+    </section>
+
+    <section class="support-box">
+      <h2>Update, disable, or remove the skill</h2>
+      <ul class="plain-list">
+        <li><strong>Update:</strong> download the new package and close Codex. Move the existing <code>$HOME/.agents/skills/listenara</code> folder to a backup location or Trash, then copy in the complete new <code>codex/skills/listenara</code> folder. Do not merge old and new files. Reopen Codex and verify it with <code>/skills</code>.</li>
+        <li><strong>Disable:</strong> first run the <code>realpath</code> command below and copy the full path it prints. Add the configuration entry to <code>$HOME/.codex/config.toml</code>, paste that printed path between the quotation marks, and restart Codex. Do not type <code>$HOME</code> into the <code>path</code> value; it must be the expanded absolute path. Set <code>enabled</code> to <code>true</code> or remove the entry to enable the skill again.</li>
+        <li><strong>Remove:</strong> close Codex and move <code>$HOME/.agents/skills/listenara</code> to Trash. Reopen Codex and confirm it no longer appears in <code>/skills</code>.</li>
+      </ul>
+      <pre class="command-block"><code>realpath "$HOME/.agents/skills/listenara/SKILL.md"
+
+[[skills.config]]
+path = "PASTE THE FULL PATH PRINTED ABOVE"
+enabled = false</code></pre>
+      <p>Restart Codex after changing this setting.</p>
+      <p>Replacing or removing the skill does not delete Listenara recordings, app settings, trial state, or license state.</p>
+    </section>
+
+    <section class="support-box">
+      <h2>Troubleshooting</h2>
+      <ul class="plain-list">
+        <li><strong>Listenara is missing from <code>/skills</code>:</strong> confirm that <code>SKILL.md</code> is directly inside <code>$HOME/.agents/skills/listenara</code>, then restart Codex.</li>
+        <li><strong>The app cannot be found:</strong> confirm the app is at <code>/Applications/Listenara.app</code>. No separate command-line installation is required.</li>
+        <li><strong>Recording does not start:</strong> open Listenara directly and review the relevant Microphone, Speech Recognition, or System Audio permission in System Settings.</li>
+        <li><strong>A language is unavailable:</strong> transcription and translation support depend on Apple frameworks and installed language models on your Mac.</li>
+        <li><strong>A recording title matches more than one item:</strong> ask Codex to show metadata and confirm the exact recording before reading or changing it.</li>
+      </ul>
+      <p>For support, email <a href="mailto:listenara.app@gmail.com">listenara.app@gmail.com</a> without attaching private audio, transcripts, packages, exports, saved sessions, or license keys unless support specifically requests the minimum information needed.</p>
+    </section>
+
+    <section class="support-box">
+      <h2>Advanced local commands</h2>
+      <p>The skill normally chooses structured local commands for you. If you are troubleshooting in Terminal, use the full app-bundle path:</p>
+      <pre class="command-block"><code>/Applications/Listenara.app/Contents/MacOS/listenara preview --json
+
+/Applications/Listenara.app/Contents/MacOS/listenara license status --json
+
+/Applications/Listenara.app/Contents/MacOS/listenara library list --json</code></pre>
+      <p>The local preview binds to your Mac. Do not share preview URLs, tokens, license keys, or local recording data.</p>
     </section>
 
     <section class="support-box">
       <h2>Privacy boundary</h2>
-      <p>Launching Listenara, opening the local preview, and listing Library metadata keep content on your Mac. Listenara never automatically sends a recording to an AI service. If you ask Codex to read, summarize, rewrite, or transform transcript text, that text may enter the Codex chat context.</p>
+      <p>Launching Listenara, opening its local preview, checking license status, and listing Library metadata do not require transcript content to enter the Codex conversation. A metadata request can still place titles, descriptions, tags, dates, language labels, and recording IDs in the Codex context, so treat that information as potentially sensitive. Listenara does not automatically send recordings to an AI service.</p>
+      <p>If you ask Codex to read, summarize, rewrite, correct, or transform a transcript, the requested text may enter the Codex chat context. Ask before using that workflow with clinical, patient, workplace, school, or other sensitive content.</p>
     </section>
   </main>
 
   <footer>
     <span>Listenara by Avenrow Labs</span>
     <nav aria-label="Footer navigation">
-      <a href="ai.html">AI</a>
-      <a href="releases.html">Releases</a>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="support.html">Support</a>
+      <a href="/ai.html" aria-current="page">Codex</a>
+      <a href="/releases.html">Releases</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/support.html">Support</a>
     </nav>
   </footer>
-  <script src="stats.js"></script>
+  <script src="/stats.js"></script>
 </body>
 </html>

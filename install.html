@@ -4,50 +4,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Install - Listenara</title>
-  <meta name="description" content="Install the Listenara direct-download trial on an Apple-silicon Mac.">
-  <link rel="icon" href="assets/listenara-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <title>Install Listenara on macOS</title>
+  <meta name="description" content="Install Listenara on an Apple-silicon Mac and understand the first-launch warning for this ad-hoc-signed, non-notarized release.">
+  <link rel="canonical" href="https://listenara.com/install.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Listenara">
+  <meta property="og:title" content="Install Listenara on macOS">
+  <meta property="og:description" content="Step-by-step installation and first-launch instructions for Listenara.">
+  <meta property="og:url" content="https://listenara.com/install.html">
+  <meta property="og:image" content="https://listenara.com/assets/listenara-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Install Listenara on macOS">
+  <meta name="twitter:description" content="Step-by-step installation and first-launch instructions for Listenara.">
+  <meta name="twitter:image" content="https://listenara.com/assets/listenara-icon.png">
+  <link rel="icon" href="/assets/listenara-icon.png">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Listenara home">
-      <img src="assets/listenara-icon.png" alt="" width="34" height="34">
+    <a class="brand" href="/" aria-label="Listenara home">
+      <img src="/assets/listenara-icon.png" alt="" width="34" height="34">
       <span>Listenara</span>
     </a>
     <nav aria-label="Primary navigation">
-      <a href="download.html">Download</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="install.html">Install</a>
-      <a href="support.html">Support</a>
+      <a href="/">Overview</a>
+      <a href="/download.html">Download</a>
+      <a href="/install.html" aria-current="page">Install</a>
+      <a href="/ai.html">Codex</a>
+      <a href="/releases.html">Releases</a>
+      <a href="/support.html">Support</a>
     </nav>
   </header>
 
-  <main class="page">
+  <main id="main-content" class="page">
     <p class="eyebrow">Install</p>
     <h1>Open Listenara on macOS.</h1>
-    <p>Listenara is a direct-download app for Apple-silicon Macs running macOS 26.4 or later. This release is intentionally not notarized, so macOS may show an extra warning the first time you open it.</p>
+    <p>Listenara is a direct-download app for Apple-silicon Macs running macOS 26.4 or later. This release uses an ad-hoc code signature and is not notarized by Apple, so macOS may block it the first time you open it.</p>
 
     <ol class="plain-list">
-      <li>Download <code>Listenara-v1.0.0-b6.dmg</code> from the Download page.</li>
+      <li>Download <code>Listenara-v1.0.1-b7.dmg</code> from the Download page.</li>
       <li>Open the DMG and drag <code>Listenara.app</code> to Applications.</li>
-      <li>Open <code>Listenara.app</code>.</li>
-      <li>If macOS says Listenara cannot be opened, click OK.</li>
-      <li>Open System Settings, go to Privacy &amp; Security, scroll down, then click Open Anyway for Listenara.</li>
-      <li>Confirm opening Listenara when macOS asks again.</li>
-      <li>Grant microphone, speech recognition, and system audio permissions only for audio you are authorized to record or transcribe.</li>
+      <li>Open <code>Listenara.app</code> from Applications.</li>
+      <li>If macOS says the developer cannot be verified or the app is not from an identified developer, click OK. That first-open warning is expected for this non-notarized release.</li>
+      <li>Open System Settings, choose Privacy &amp; Security, scroll to the security message for Listenara, then click Open Anyway.</li>
+      <li>Confirm that you want to open Listenara. Only approve it if you intentionally downloaded the DMG from the Listenara Download page.</li>
+      <li>macOS requests only the permissions relevant to the source you choose; Speech Recognition is required for transcription. Grant them only for audio you are authorized to record or transcribe.</li>
     </ol>
 
-    <p class="small-note">If your Mac shows a different warning, Right-click <code>Listenara.app</code>, choose Open, then follow the same Privacy &amp; Security approval if needed.</p>
+    <p class="small-note">Use Control-click → Open only for the expected unidentified-developer or developer-verification warning, and only after the download checksum matches. If macOS says the app is damaged, modified, or contains malware—or shows another materially different warning—do not bypass it. Download a fresh copy, verify it again, or contact support.</p>
 
     <section class="support-box">
       <h2>Why this warning appears</h2>
-      <p>The warning is about Apple notarization status, not cloud processing. Listenara still transcribes and translates on your Mac.</p>
+      <p>An ad-hoc signature can detect accidental changes within this release package, but it does not identify an Apple-verified developer. Apple has not notarized this release, so it does not pass the ordinary Gatekeeper first-launch path. The warning concerns software distribution; it does not mean transcription runs in the cloud.</p>
     </section>
 
     <section class="support-box">
       <h2>After Listenara opens</h2>
-      <p>Listenara opens the Recorder in a native Mac window. Choose Microphone or System Audio, choose translation if needed, then start and stop. Audio and transcription save automatically as one recording in the separate Library; use Window → Show Library or press ⌘2.</p>
+      <p>Listenara opens the Recorder in a native Mac window. Choose Microphone or System Audio, choose translation if needed, then start and stop. Audio and transcription save automatically as one recording in the separate Library; use Window → Library or press ⌘2.</p>
       <p>To process an existing recording, choose <strong>File → Import Audio…</strong>, select one authorized audio file, review its title, optional description, and language choices, then choose Import. Listenara copies and processes it locally before adding it to the Library.</p>
     </section>
 
@@ -62,20 +76,20 @@
     <section class="support-box">
       <h2>Using Codex?</h2>
       <p>Add the optional Listenara AI skill if you want Codex to open the local preview and use the audio source you choose.</p>
-      <a class="button" href="ai.html">AI Setup</a>
+      <a class="button" href="/ai.html">Codex Skill Setup</a>
     </section>
   </main>
 
   <footer>
     <span>Listenara by Avenrow Labs</span>
     <nav aria-label="Footer navigation">
-      <a href="ai.html">AI</a>
-      <a href="releases.html">Releases</a>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="support.html">Support</a>
+      <a href="/ai.html">Codex</a>
+      <a href="/releases.html">Releases</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/support.html">Support</a>
     </nav>
   </footer>
-  <script src="stats.js"></script>
+  <script src="/stats.js"></script>
 </body>
 </html>
