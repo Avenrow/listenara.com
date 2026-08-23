@@ -94,7 +94,7 @@ nav a:hover {
   color: var(--ink);
 }
 
-nav a[aria-current="page"] {
+nav a[aria-current]:not([aria-current="false"]) {
   color: var(--ink);
   font-weight: 750;
   text-decoration: underline;
@@ -129,6 +129,11 @@ textarea:focus-visible {
   width: 100%;
   max-width: 720px;
   min-width: 0;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 6vw, 78px);
+  line-height: 1.02;
 }
 
 .eyebrow {

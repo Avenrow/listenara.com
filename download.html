@@ -31,8 +31,8 @@
       <a href="/">Overview</a>
       <a href="/download.html" aria-current="page">Download</a>
       <a href="/install.html">Install</a>
-      <a href="/ai.html">Codex</a>
-      <a href="/releases.html">Releases</a>
+      <a href="/ai.html">Use with Codex</a>
+      <a href="/releases.html">What’s New</a>
       <a href="/support.html">Support</a>
     </nav>
   </header>
@@ -45,7 +45,7 @@
 
     <section class="support-box">
       <h2>What’s new in Listenara 1.0.1</h2>
-      <p>This maintenance update makes app installation and optional download checks clearer, gives the optional Codex skill a safer setup guide, and explains releases and privacy more plainly.</p>
+      <p>This maintenance update makes downloading and installing the app clearer, gives the optional Codex skill a simpler setup guide, and explains releases and privacy more plainly.</p>
       <p>Your existing Library and license continue to work as before. Codex remains optional, with no embedded AI provider or automatic upload.</p>
     </section>
 
@@ -77,30 +77,15 @@
       </div>
       <h3>Install or update the app</h3>
       <ol class="plain-list">
-        <li>Everyone starts by downloading the Mac app DMG above.</li>
-        <li>Open the downloaded DMG.</li>
-        <li>Drag <code>Listenara.app</code> to the <code>Applications</code> folder.</li>
-        <li>If Finder asks what to do with the existing app, choose <strong>Replace</strong>.</li>
+        <li>Download the Mac app DMG above.</li>
+        <li>Open the DMG and drag <code>Listenara.app</code> to <code>Applications</code>.</li>
+        <li>If you already have Listenara in Applications, choose <strong>Replace</strong> when Finder asks.</li>
       </ol>
       <p>Replacing the app keeps your existing Library and license. The DMG updates only the Mac app; it does not update the optional Codex skill.</p>
-      <p><strong>Using Listenara with Codex?</strong> Only Codex users also need to download and install the separate AI Skills ZIP.</p>
+      <p><strong>Using Listenara with Codex?</strong> Only Codex users also need to download and install the separate Listenara Skill ZIP.</p>
       <div class="actions">
         <a class="button" href="/ai.html#update-skill">Update the Separate Codex Skill</a>
       </div>
-      <details id="download-integrity" class="technical-details">
-        <summary>Optional advanced: check the download’s integrity</summary>
-        <p>Most users can skip this. It confirms that the downloaded DMG matches the file published for this release.</p>
-        <p>Release identifier: <code>Listenara 1.0.1 (Build 7)</code>.</p>
-        <p>The app file and its published integrity value are available below.</p>
-        <div class="artifact-verification-values" data-artifact-state="verified">
-          <p>App file: <code>https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7.dmg</code></p>
-          <p>Checksum file: <code>https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7.dmg.sha256</code></p>
-          <p>Expected SHA-256 value: <code>0773797915d06b042d61747b191ecaa5c6158e6299a058c97cd30cf644f33498</code>.</p>
-        </div>
-        <p>In Terminal, calculate the downloaded file’s SHA-256 value with:</p>
-        <pre><code>shasum -a 256 ~/Downloads/Listenara-v1.0.1-b7.dmg</code></pre>
-        <p>Compare the value Terminal prints with the expected value above.</p>
-      </details>
       <noscript>
         <p class="launch-note">JavaScript is required to confirm agreement before downloading. Email listenara.app@gmail.com for help.</p>
       </noscript>
@@ -122,7 +107,7 @@
 
     <section class="support-box">
       <h2>Before the first launch</h2>
-      <p>This release uses an ad-hoc code signature and is not notarized by Apple. macOS will not treat it like an ordinarily signed and notarized app, so it may block the first launch. If that happens, click OK, then approve Listenara in System Settings &gt; Privacy &amp; Security.</p>
+      <p>Because Listenara is distributed independently and is not notarized by Apple, macOS may show an unidentified-developer warning the first time you open it. This is expected.</p>
       <a class="button" href="/install.html">Install Instructions</a>
     </section>
 
@@ -131,11 +116,8 @@
   <footer>
     <span>Listenara by Avenrow Labs</span>
     <nav aria-label="Footer navigation">
-      <a href="/ai.html">Codex</a>
-      <a href="/releases.html">Releases</a>
       <a href="/terms.html">Terms</a>
       <a href="/privacy.html">Privacy</a>
-      <a href="/support.html">Support</a>
     </nav>
   </footer>
   <script src="/stats.js"></script>

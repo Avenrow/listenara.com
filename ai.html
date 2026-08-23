@@ -31,8 +31,8 @@
       <a href="/">Overview</a>
       <a href="/download.html">Download</a>
       <a href="/install.html">Install</a>
-      <a href="/ai.html" aria-current="page">Codex</a>
-      <a href="/releases.html">Releases</a>
+      <a href="/ai.html" aria-current="page">Use with Codex</a>
+      <a href="/releases.html">What’s New</a>
       <a href="/support.html">Support</a>
     </nav>
   </header>
@@ -47,7 +47,7 @@
       <div class="card-grid">
         <article>
           <h3>Find and organize</h3>
-          <p>Search Library metadata, find a recording by title, add tags or collections, and archive finished work.</p>
+          <p>Find recordings by title or other details without reading transcript text, add tags or collections, and archive finished work.</p>
         </article>
         <article>
           <h3>Prepare meeting follow-up</h3>
@@ -77,29 +77,19 @@
     <section class="support-box">
       <h2>Install the Listenara skill</h2>
       <p>The Listenara 1.0.1 (Build 7) skill package is available below.</p>
-      <p><strong>The AI Skills ZIP is separate from the Mac app DMG.</strong> Listenara works without this ZIP; download it only if you use Codex.</p>
+      <p><strong>The Codex skill is optional and separate from the Mac app.</strong> Listenara works without it. Installing or updating the app does not install or update the skill.</p>
+      <div class="actions">
+        <a id="aiSkillsDownload" class="button" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7-ai-skills.zip">Download Listenara Skill ZIP</a>
+      </div>
       <ol class="plain-list">
-        <li>Download and unzip the Listenara AI skills package.</li>
-        <li>Open Terminal and run the two commands below. They create your personal skills folder if needed, then open it in Finder.</li>
+        <li>Download and unzip the Listenara Skill ZIP above.</li>
+        <li>Open Terminal and paste the two commands below. They create your personal skills folder if needed, then open it in Finder.</li>
         <li>In the extracted package, open <code>codex/skills</code>, then copy the complete <code>listenara</code> folder into the Finder window. The final file should be <code>$HOME/.agents/skills/listenara/SKILL.md</code>.</li>
         <li>If a <code>listenara</code> folder is already there, follow the <a href="#update-skill">skill update instructions</a> below. Do not merge files from different versions.</li>
         <li>Open Codex. If Listenara does not appear automatically, restart Codex.</li>
       </ol>
       <pre class="command-block"><code>mkdir -p "$HOME/.agents/skills"
 open "$HOME/.agents/skills"</code></pre>
-      <p><code>$HOME</code> means your Mac home folder. You do not need to change your shell <code>PATH</code>.</p>
-      <p>For the shared discovery locations and invocation rules, see the <a href="https://learn.chatgpt.com/docs/build-skills">official OpenAI skill documentation</a>.</p>
-      <div class="actions">
-        <a id="aiSkillsDownload" class="button" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7-ai-skills.zip">Download AI Skills ZIP</a>
-      </div>
-      <details id="skill-integrity" class="technical-details">
-        <summary>Optional advanced: check the ZIP’s integrity</summary>
-        <p>Most users can skip this. It confirms that the downloaded ZIP matches the file published for this release.</p>
-        <p>Download <a id="aiSkillsChecksum" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7-ai-skills.zip.sha256">the checksum file</a> and keep it in the same folder as the ZIP, then run:</p>
-        <pre><code>cd "$HOME/Downloads"
-shasum -a 256 -c Listenara-v1.0.1-b7-ai-skills.zip.sha256</code></pre>
-        <p>If the files match, Terminal prints <code>Listenara-v1.0.1-b7-ai-skills.zip: OK</code>.</p>
-      </details>
     </section>
 
     <section class="support-box">
@@ -114,10 +104,16 @@ shasum -a 256 -c Listenara-v1.0.1-b7-ai-skills.zip.sha256</code></pre>
     </section>
 
     <section class="support-box">
+      <h2>What Codex can see</h2>
+      <p>Installing the skill does not upload your recordings or add an AI provider to Listenara. When you ask Codex to browse your Library, details such as titles, tags, dates, language labels, and recording IDs may enter the Codex conversation.</p>
+      <p>Transcript text may enter the Codex conversation only when you ask Codex to read, summarize, rewrite, correct, translate, or otherwise use it. Use only authorized recordings, and take extra care with clinical, patient, workplace, school, or other sensitive content.</p>
+    </section>
+
+    <section class="support-box">
       <h2>Prompts for common tasks</h2>
       <h3>Browse and organize without transcript content</h3>
       <ul class="plain-list prompt-list">
-        <li><code>$listenara Show my ten most recent recordings using metadata only.</code></li>
+        <li><code>$listenara Show my ten most recent recordings without reading transcript text.</code></li>
         <li><code>$listenara Find the recording titled “Weekly review” and add the tags planning and follow-up.</code></li>
         <li><code>$listenara Archive the recording titled “Completed lecture” after you confirm the exact match.</code></li>
       </ul>
@@ -125,7 +121,7 @@ shasum -a 256 -c Listenara-v1.0.1-b7-ai-skills.zip.sha256</code></pre>
       <h3>Meetings and action items</h3>
       <ul class="plain-list prompt-list">
         <li><code>$listenara Summarize my recording titled “Project planning” into decisions, action items, owners, and open questions.</code></li>
-        <li><code>$listenara Draft a concise follow-up email from the recording titled “Client kickoff.” If more than one item matches, show metadata and ask me to choose before reading transcript text.</code></li>
+        <li><code>$listenara Draft a concise follow-up email from the recording titled “Client kickoff.” If more than one item matches, show the recording details and ask me to choose before reading transcript text.</code></li>
       </ul>
 
       <h3>Language study</h3>
@@ -143,66 +139,35 @@ shasum -a 256 -c Listenara-v1.0.1-b7-ai-skills.zip.sha256</code></pre>
 
     <section id="update-skill" class="support-box" aria-labelledby="update-skill-heading">
       <h2 id="update-skill-heading">Update the optional Codex skill</h2>
-      <p><strong>Installing or replacing the Mac app does not update this skill.</strong> Codex users update it separately with the AI Skills ZIP.</p>
+      <p><strong>Installing or replacing the Mac app does not update this skill.</strong> Codex users update it separately with the Listenara Skill ZIP.</p>
       <ol class="plain-list">
-        <li>Download and unzip the latest Listenara AI Skills ZIP from the button above.</li>
+        <li>Download and unzip the latest Listenara Skill ZIP from the button above.</li>
         <li>Close Codex.</li>
         <li>Move the existing <code>$HOME/.agents/skills/listenara</code> folder to a backup location or Trash.</li>
         <li>From the extracted ZIP, copy the complete <code>codex/skills/listenara</code> folder into <code>$HOME/.agents/skills</code>. Do not merge old and new files.</li>
         <li>Reopen Codex, run <code>/skills</code>, and confirm that Listenara appears. You can also confirm it works by starting a prompt with <code>$listenara</code>.</li>
       </ol>
-      <h3>Disable or remove the skill</h3>
-      <ul class="plain-list">
-        <li><strong>Disable:</strong> first run the <code>realpath</code> command below and copy the full path it prints. Add the configuration entry to <code>$HOME/.codex/config.toml</code>, paste that printed path between the quotation marks, and restart Codex. Do not type <code>$HOME</code> into the <code>path</code> value; it must be the expanded absolute path. Set <code>enabled</code> to <code>true</code> or remove the entry to enable the skill again.</li>
-        <li><strong>Remove:</strong> close Codex and move <code>$HOME/.agents/skills/listenara</code> to Trash. Reopen Codex and confirm it no longer appears in <code>/skills</code>.</li>
-      </ul>
-      <pre class="command-block"><code>realpath "$HOME/.agents/skills/listenara/SKILL.md"
-
-[[skills.config]]
-path = "PASTE THE FULL PATH PRINTED ABOVE"
-enabled = false</code></pre>
-      <p>Restart Codex after changing this setting.</p>
+      <h3>Remove the skill</h3>
+      <p>Close Codex, move <code>$HOME/.agents/skills/listenara</code> to Trash, then reopen Codex and confirm that Listenara no longer appears in <code>/skills</code>.</p>
       <p>Replacing or removing the skill does not delete Listenara recordings, app settings, trial state, or license state.</p>
     </section>
 
     <section class="support-box">
-      <h2>Troubleshooting</h2>
+      <h2>Skill troubleshooting</h2>
       <ul class="plain-list">
         <li><strong>Listenara is missing from <code>/skills</code>:</strong> confirm that <code>SKILL.md</code> is directly inside <code>$HOME/.agents/skills/listenara</code>, then restart Codex.</li>
-        <li><strong>The app cannot be found:</strong> confirm the app is at <code>/Applications/Listenara.app</code>. No separate command-line installation is required.</li>
-        <li><strong>Recording does not start:</strong> open Listenara directly and review the relevant Microphone, Speech Recognition, or System Audio permission in System Settings.</li>
-        <li><strong>A language is unavailable:</strong> transcription and translation support depend on Apple frameworks and installed language models on your Mac.</li>
-        <li><strong>A recording title matches more than one item:</strong> ask Codex to show metadata and confirm the exact recording before reading or changing it.</li>
+        <li><strong>An update does not appear:</strong> confirm that you replaced the complete <code>listenara</code> folder instead of merging old and new files, then restart Codex.</li>
+        <li><strong>Listenara appears more than once:</strong> keep only the current copy at <code>$HOME/.agents/skills/listenara</code>, remove the older duplicate, and restart Codex.</li>
       </ul>
       <p>For support, email <a href="mailto:listenara.app@gmail.com">listenara.app@gmail.com</a> without attaching private audio, transcripts, packages, exports, saved sessions, or license keys unless support specifically requests the minimum information needed.</p>
-    </section>
-
-    <section class="support-box">
-      <h2>Advanced local commands</h2>
-      <p>The skill normally chooses structured local commands for you. If you are troubleshooting in Terminal, use the full app-bundle path:</p>
-      <pre class="command-block"><code>/Applications/Listenara.app/Contents/MacOS/listenara preview --json
-
-/Applications/Listenara.app/Contents/MacOS/listenara license status --json
-
-/Applications/Listenara.app/Contents/MacOS/listenara library list --json</code></pre>
-      <p>The local preview binds to your Mac. Do not share preview URLs, tokens, license keys, or local recording data.</p>
-    </section>
-
-    <section class="support-box">
-      <h2>Privacy boundary</h2>
-      <p>Launching Listenara, opening its local preview, checking license status, and listing Library metadata do not require transcript content to enter the Codex conversation. A metadata request can still place titles, descriptions, tags, dates, language labels, and recording IDs in the Codex context, so treat that information as potentially sensitive. Listenara does not automatically send recordings to an AI service.</p>
-      <p>If you ask Codex to read, summarize, rewrite, correct, or transform a transcript, the requested text may enter the Codex chat context. Ask before using that workflow with clinical, patient, workplace, school, or other sensitive content.</p>
     </section>
   </main>
 
   <footer>
     <span>Listenara by Avenrow Labs</span>
     <nav aria-label="Footer navigation">
-      <a href="/ai.html" aria-current="page">Codex</a>
-      <a href="/releases.html">Releases</a>
       <a href="/terms.html">Terms</a>
       <a href="/privacy.html">Privacy</a>
-      <a href="/support.html">Support</a>
     </nav>
   </footer>
   <script src="/stats.js"></script>

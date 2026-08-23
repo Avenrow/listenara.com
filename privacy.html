@@ -31,8 +31,8 @@
       <a href="/">Overview</a>
       <a href="/download.html">Download</a>
       <a href="/install.html">Install</a>
-      <a href="/ai.html">Codex</a>
-      <a href="/releases.html">Releases</a>
+      <a href="/ai.html">Use with Codex</a>
+      <a href="/releases.html">What’s New</a>
       <a href="/support.html">Support</a>
     </nav>
   </header>
@@ -40,75 +40,72 @@
   <main id="main-content" class="page">
     <p class="eyebrow">Privacy</p>
     <h1>Your recordings stay on your Mac.</h1>
-    <p>Listenara is provided by Avenrow Labs. This policy explains the local app boundary and the limited data used for the website, payments, licensing, and support.</p>
+    <p>Listenara is provided by Avenrow Labs. Most Listenara activity stays on your Mac. This policy explains the limited information used for updates, licensing, payments, delivery, website statistics, and support.</p>
     <p class="small-note">Effective August 20, 2026.</p>
 
     <section class="support-box">
-      <h2>Recording and Library data</h2>
+      <h2>Data stored on your Mac</h2>
       <ul class="plain-list">
         <li>Transcription and translation use Apple frameworks on your Mac.</li>
         <li>Listenara does not send audio to a cloud transcription service.</li>
         <li>The app requires no account and includes no app analytics.</li>
-        <li>The Recorder, Library, optional local browser preview, and private search index run on your Mac.</li>
+        <li>The Recorder, Library, search, import, export, and optional local preview run on your Mac.</li>
         <li>Audio, transcripts, translations, imports, Library organization, and exports are not synced or uploaded automatically.</li>
       </ul>
-      <p>When you stop a live recording, Listenara keeps its audio and transcription together, plus translation when requested. <strong>File → Import Audio…</strong> copies one selected authorized file into private Library storage and processes it locally. The original source path is not exposed through the Library web view or local API.</p>
+      <p>When you stop a live recording, Listenara keeps its audio and transcription together, plus translation when requested. <strong>File → Import Audio…</strong> copies the selected authorized file into private Library storage and processes it locally.</p>
     </section>
 
     <section class="support-box">
-      <h2>Optional Codex workflows</h2>
-      <p>Listenara does not contain an AI provider or automatically send recordings, transcripts, revisions, or artifacts to one. Library metadata excludes transcript content by default, but a metadata request can still place titles, descriptions, tags, dates, language labels, and recording IDs in the AI chat context. Treat that information as potentially sensitive. Proposed corrections require your review before acceptance.</p>
+      <h2>Using Listenara with Codex</h2>
+      <p>The Codex skill is optional. Listenara does not automatically send recordings or transcripts to an AI service. Requests that use only Library details can still place titles, descriptions, tags, dates, language labels, and recording IDs in the Codex conversation. Treat those details as potentially sensitive. Corrections proposed through Codex require your review before they are accepted.</p>
       <p>If you ask Codex to read, summarize, rewrite, correct, or otherwise transform transcript text, that requested text may enter the Codex chat context. Review the privacy terms for the service and avoid sending sensitive content unless you intend to use that external workflow.</p>
     </section>
 
     <section class="support-box">
-      <h2>App update and license requests</h2>
-      <p>Listenara may check for a newer public release. When you activate a paid key, it sends the license key, a derived device-bound hash, the app version, and the platform to the license service. These requests do not include audio, transcripts, saved recordings, exports, device names, or raw hardware identifiers.</p>
+      <h2>Updates and license activation</h2>
+      <p>Listenara may check for a newer public release. This update check does not include your recordings, transcripts, Library details, license key, or local file paths.</p>
+      <p>When you activate a paid key, Listenara sends the license key, a derived device-bound hash, the app version, and the platform to the license service. Activation does not include audio, transcripts, saved recordings, exports, device names, or raw hardware identifiers.</p>
       <p>After successful activation, ordinary paid offline transcription uses a locally verified receipt and does not require another online license check.</p>
     </section>
 
     <section class="support-box">
       <h2>Website statistics</h2>
-      <p>The Listenara website records approximate first-party aggregate counts, such as page views, download clicks, and checkout status. Listenara’s counters do not use cookies, store IP addresses, track unique visitors, or collect audio, transcripts, saved recordings, license keys, or local device names.</p>
-      <p>GitHub and Cloudflare may process ordinary request metadata, such as an IP address and user agent, under their own policies.</p>
+      <p>The Listenara website records approximate totals such as page views, download clicks, and checkout status. These counters do not use cookies, store IP addresses, identify individual visitors, or collect audio, transcripts, saved recordings, license keys, or local device names.</p>
+      <p>GitHub and Cloudflare may receive ordinary connection information, such as an IP address and browser type, under their own policies.</p>
     </section>
 
     <section class="support-box">
-      <h2>Payments, delivery, and buyer support</h2>
-      <h3>Service providers</h3>
-      <p>PayPal processes payment, buyer, and order details and remains authoritative for captures, refunds, disputes, and chargebacks. Resend receives the destination email, buyer name when available, and license email contents. Cloudflare hosts the payment and license service. GitHub hosts the website and release downloads. These providers may process data outside your country under their own privacy terms.</p>
-      <p>Listenara 1.0.1 (Build 7) does not change or redeploy this payment, licensing, delivery, or dashboard service.</p>
+      <h2>Payments and license delivery</h2>
+      <h3>Services used</h3>
+      <p>PayPal handles payment, buyer, and order details, including charges, refunds, disputes, and chargebacks. Resend receives the destination email address, buyer name when available, and license email contents. Cloudflare hosts the payment and license service. GitHub hosts the website and release downloads. These providers may process data outside your country under their own privacy terms.</p>
 
-      <h3>Operational license records</h3>
-      <p>The payment and license service stores PayPal order and event identifiers, a Listenara license ID, delivery and activation state, timestamps, a one-way hash of the purchase email, and anonymous activation hashes. Activation-reset audit records use a fixed reason category and do not contain operator notes, customer email, license keys, or device hashes.</p>
+      <h3>Purchase and license records</h3>
+      <p>To issue and support licenses, the service stores PayPal order references and status updates, a Listenara license ID, delivery and activation status, dates and times, a non-reversible coded form of the purchase email address, and privacy-protected activation codes. Activation-reset records do not contain support notes, customer email addresses, license keys, or device identifiers.</p>
 
-      <h3>Buyer registry</h3>
-      <p>A separate encrypted registry records completed PayPal purchases processed after the feature is deployed. It stores the buyer’s PayPal name when provided, normalized email address, PayPal purchase date, and an optional internal support note. The authenticated private buyer dashboard normally provides access to this information.</p>
-      <p>The registry does not automatically reconstruct older purchases and excludes manual or support-issued licenses, so historical coverage may be incomplete. A registry entry supports purchase and license service; it does not subscribe anyone to marketing or establish marketing consent. Names, full emails, and notes are excluded from aggregate website statistics, privacy-minimized license metrics, unencrypted storage keys or metadata, public and health responses, and application logs.</p>
+      <h3>Buyer information</h3>
+      <p>An encrypted private record stores completed PayPal purchases processed after this record began. It includes the buyer’s PayPal name when provided, email address, purchase date, and an optional internal support note. Only the protected private support dashboard provides ordinary access to this information.</p>
+      <p>Older purchases and manually issued licenses may not appear in this record. Purchase information is used for license delivery and support; it does not subscribe anyone to marketing. Names, full email addresses, and support notes are excluded from website totals, public responses, and application logs.</p>
 
-      <h3>Pending delivery recovery</h3>
-      <p>While a license email is pending, protected delivery state may retain the destination email and generated key so the same purchase can be retried without another charge. Those raw values are removed after the email provider accepts delivery or within seven days at the latest; only privacy-safe blocked-delivery metadata remains after expiry.</p>
-      <p>An authorized retry may refetch an order-linked purchase from PayPal or resubmit a verified manual delivery, regenerating the same license identity without capturing payment again. Delivery retries use a stable provider idempotency reference. If acceptance remains uncertain after the provider’s idempotency window, support must verify non-acceptance before authorizing another delivery attempt.</p>
+      <h3>If license delivery is delayed</h3>
+      <p>While a license email is pending, protected delivery data may temporarily retain the destination email and generated key so delivery can be retried without another charge. Those values are removed after the email provider accepts delivery or within seven days at the latest.</p>
+      <p>An authorized retry may check the matching PayPal order or resubmit a verified manual delivery. It does not capture payment again. If delivery remains uncertain, support verifies that the first email was not accepted before trying again.</p>
 
-      <h3>Retention and notes</h3>
-      <p>The buyer registry currently has no automatic expiry or dashboard deletion control. Its name, email, purchase date, and internal support note remain until a protected deletion and retention process removes them. Notes should contain only the minimum support or business context needed and must not contain payment credentials, license keys, or unrelated sensitive information. Aggregate counters are kept only while useful for site operations.</p>
+      <h3>Retention</h3>
+      <p>Buyer information currently has no automatic expiry or dashboard deletion control. The buyer name, email address, purchase date, and internal support note remain until they are removed through a protected process. Notes are limited to the support or business context needed and must not contain payment credentials, license keys, or unrelated sensitive information. Aggregate counters are kept only while useful for site operations.</p>
     </section>
 
     <section class="support-box">
       <h2>Your requests</h2>
       <p>To request access, correction, or deletion of Listenara-controlled online data, email <a href="mailto:listenara.app@gmail.com">listenara.app@gmail.com</a> from the purchase email address and include only the minimum purchase or license identifier needed.</p>
-      <p>Some financial, security, dispute, and legal records may need to be retained. Deleting a Listenara buyer-registry entry does not automatically delete copies controlled by PayPal, Resend, Cloudflare, GitHub, or another provider under its own retention policy.</p>
+      <p>Some financial, security, dispute, and legal records may need to be retained. Removing information controlled by Listenara does not automatically delete copies controlled by PayPal, Resend, Cloudflare, GitHub, or another provider under its own retention policy.</p>
     </section>
   </main>
 
   <footer>
     <span>Listenara by Avenrow Labs</span>
     <nav aria-label="Footer navigation">
-      <a href="/ai.html">Codex</a>
-      <a href="/releases.html">Releases</a>
       <a href="/terms.html">Terms</a>
       <a href="/privacy.html" aria-current="page">Privacy</a>
-      <a href="/support.html">Support</a>
     </nav>
   </footer>
   <script src="/stats.js"></script>
