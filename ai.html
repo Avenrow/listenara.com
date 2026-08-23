@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Use Listenara with Codex</title>
-  <meta name="description" content="Install the optional Listenara skill for Codex, verify it, and use safe local workflows for meetings, language study, corrections, organization, and exports.">
+  <meta name="description" content="Install the optional Listenara skill for Codex, confirm that it is ready, and use safe local workflows for meetings, language study, corrections, organization, and exports.">
   <link rel="canonical" href="https://listenara.com/ai.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Listenara">
@@ -76,12 +76,13 @@
 
     <section class="support-box">
       <h2>Install the Listenara skill</h2>
-      <p>The verified skill package for Listenara 1.0.1 (Build 7) is available below.</p>
+      <p>The Listenara 1.0.1 (Build 7) skill package is available below.</p>
+      <p><strong>The AI Skills ZIP is separate from the Mac app DMG.</strong> Listenara works without this ZIP; download it only if you use Codex.</p>
       <ol class="plain-list">
         <li>Download and unzip the Listenara AI skills package.</li>
         <li>Open Terminal and run the two commands below. They create your personal skills folder if needed, then open it in Finder.</li>
         <li>In the extracted package, open <code>codex/skills</code>, then copy the complete <code>listenara</code> folder into the Finder window. The final file should be <code>$HOME/.agents/skills/listenara/SKILL.md</code>.</li>
-        <li>If a <code>listenara</code> folder is already there, close Codex, move the old folder to a backup location or Trash, and then copy in the complete replacement folder. Do not merge files from different versions.</li>
+        <li>If a <code>listenara</code> folder is already there, follow the <a href="#update-skill">skill update instructions</a> below. Do not merge files from different versions.</li>
         <li>Open Codex. If Listenara does not appear automatically, restart Codex.</li>
       </ol>
       <pre class="command-block"><code>mkdir -p "$HOME/.agents/skills"
@@ -89,20 +90,20 @@ open "$HOME/.agents/skills"</code></pre>
       <p><code>$HOME</code> means your Mac home folder. You do not need to change your shell <code>PATH</code>.</p>
       <p>For the shared discovery locations and invocation rules, see the <a href="https://learn.chatgpt.com/docs/build-skills">official OpenAI skill documentation</a>.</p>
       <div class="actions">
-        <a id="aiSkillsDownload" class="button" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7-ai-skills.zip">Download AI Skills</a>
-        <a id="aiSkillsChecksum" class="button" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7-ai-skills.zip.sha256">Verify Checksum</a>
+        <a id="aiSkillsDownload" class="button" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7-ai-skills.zip">Download AI Skills ZIP</a>
       </div>
-      <details class="technical-details">
-        <summary>Verify the AI skills download</summary>
-        <p>Download both the ZIP and its checksum file to the same folder, then run:</p>
+      <details id="skill-integrity" class="technical-details">
+        <summary>Optional advanced: check the ZIP’s integrity</summary>
+        <p>Most users can skip this. It confirms that the downloaded ZIP matches the file published for this release.</p>
+        <p>Download <a id="aiSkillsChecksum" aria-disabled="false" data-release-ready="true" href="https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7-ai-skills.zip.sha256">the checksum file</a> and keep it in the same folder as the ZIP, then run:</p>
         <pre><code>cd "$HOME/Downloads"
 shasum -a 256 -c Listenara-v1.0.1-b7-ai-skills.zip.sha256</code></pre>
-        <p>A successful check prints <code>Listenara-v1.0.1-b7-ai-skills.zip: OK</code>.</p>
+        <p>If the files match, Terminal prints <code>Listenara-v1.0.1-b7-ai-skills.zip: OK</code>.</p>
       </details>
     </section>
 
     <section class="support-box">
-      <h2>Verify the skill</h2>
+      <h2>Confirm that the skill is ready</h2>
       <ol class="plain-list">
         <li>In Codex, open the skills list with <code>/skills</code> and confirm that Listenara appears.</li>
         <li>You can also invoke it directly by starting a prompt with <code>$listenara</code>.</li>
@@ -140,10 +141,18 @@ shasum -a 256 -c Listenara-v1.0.1-b7-ai-skills.zip.sha256</code></pre>
       <p>Meeting, study, and correction prompts require Codex to read transcript text. Use them only when you want that content in the Codex context.</p>
     </section>
 
-    <section class="support-box">
-      <h2>Update, disable, or remove the skill</h2>
+    <section id="update-skill" class="support-box" aria-labelledby="update-skill-heading">
+      <h2 id="update-skill-heading">Update the optional Codex skill</h2>
+      <p><strong>Installing or replacing the Mac app does not update this skill.</strong> Codex users update it separately with the AI Skills ZIP.</p>
+      <ol class="plain-list">
+        <li>Download and unzip the latest Listenara AI Skills ZIP from the button above.</li>
+        <li>Close Codex.</li>
+        <li>Move the existing <code>$HOME/.agents/skills/listenara</code> folder to a backup location or Trash.</li>
+        <li>From the extracted ZIP, copy the complete <code>codex/skills/listenara</code> folder into <code>$HOME/.agents/skills</code>. Do not merge old and new files.</li>
+        <li>Reopen Codex, run <code>/skills</code>, and confirm that Listenara appears. You can also confirm it works by starting a prompt with <code>$listenara</code>.</li>
+      </ol>
+      <h3>Disable or remove the skill</h3>
       <ul class="plain-list">
-        <li><strong>Update:</strong> download the new package and close Codex. Move the existing <code>$HOME/.agents/skills/listenara</code> folder to a backup location or Trash, then copy in the complete new <code>codex/skills/listenara</code> folder. Do not merge old and new files. Reopen Codex and verify it with <code>/skills</code>.</li>
         <li><strong>Disable:</strong> first run the <code>realpath</code> command below and copy the full path it prints. Add the configuration entry to <code>$HOME/.codex/config.toml</code>, paste that printed path between the quotation marks, and restart Codex. Do not type <code>$HOME</code> into the <code>path</code> value; it must be the expanded absolute path. Set <code>enabled</code> to <code>true</code> or remove the entry to enable the skill again.</li>
         <li><strong>Remove:</strong> close Codex and move <code>$HOME/.agents/skills/listenara</code> to Trash. Reopen Codex and confirm it no longer appears in <code>/skills</code>.</li>
       </ul>

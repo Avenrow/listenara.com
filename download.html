@@ -45,7 +45,7 @@
 
     <section class="support-box">
       <h2>What’s new in Listenara 1.0.1</h2>
-      <p>This maintenance update makes Listenara easier to install and verify, gives the optional Codex skill a clearer and safer setup guide, and explains releases and privacy more plainly.</p>
+      <p>This maintenance update makes app installation and optional download checks clearer, gives the optional Codex skill a safer setup guide, and explains releases and privacy more plainly.</p>
       <p>Your existing Library and license continue to work as before. Codex remains optional, with no embedded AI provider or automatic upload.</p>
     </section>
 
@@ -65,27 +65,41 @@
     </section>
 
     <section class="support-box">
-      <h2>Download the trial</h2>
-      <p>Listenara 1.0.1 is the current verified release.</p>
+      <h2>Download the Mac app</h2>
+      <p>Listenara 1.0.1 is the current published release.</p>
       <label class="agreement">
         <input id="downloadAgreement" type="checkbox">
         <span>I agree to the <a href="/terms.html">Terms</a> and acknowledge the <a href="/privacy.html">Privacy Policy</a> before downloading.</span>
       </label>
       <div class="actions">
-        <a id="downloadButton" class="button primary disabled" aria-disabled="true" data-release-ready="true" data-download-url="https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7.dmg">Download DMG</a>
+        <a id="downloadButton" class="button primary disabled" aria-disabled="true" data-release-ready="true" data-download-url="https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7.dmg">Download Mac App (DMG)</a>
         <a class="button" href="/releases.html">Release Notes</a>
       </div>
-      <details class="technical-details">
-        <summary>Verify the download</summary>
+      <h3>Install or update the app</h3>
+      <ol class="plain-list">
+        <li>Everyone starts by downloading the Mac app DMG above.</li>
+        <li>Open the downloaded DMG.</li>
+        <li>Drag <code>Listenara.app</code> to the <code>Applications</code> folder.</li>
+        <li>If Finder asks what to do with the existing app, choose <strong>Replace</strong>.</li>
+      </ol>
+      <p>Replacing the app keeps your existing Library and license. The DMG updates only the Mac app; it does not update the optional Codex skill.</p>
+      <p><strong>Using Listenara with Codex?</strong> Only Codex users also need to download and install the separate AI Skills ZIP.</p>
+      <div class="actions">
+        <a class="button" href="/ai.html#update-skill">Update the Separate Codex Skill</a>
+      </div>
+      <details id="download-integrity" class="technical-details">
+        <summary>Optional advanced: check the download’s integrity</summary>
+        <p>Most users can skip this. It confirms that the downloaded DMG matches the file published for this release.</p>
         <p>Release identifier: <code>Listenara 1.0.1 (Build 7)</code>.</p>
-        <p>The published DMG URL and checksum have been verified.</p>
+        <p>The app file and its published integrity value are available below.</p>
         <div class="artifact-verification-values" data-artifact-state="verified">
-          <p>Artifact URL: <code>https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7.dmg</code></p>
-          <p>Checksum URL: <code>https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7.dmg.sha256</code></p>
-          <p>Expected SHA-256: <code>0773797915d06b042d61747b191ecaa5c6158e6299a058c97cd30cf644f33498</code>.</p>
+          <p>App file: <code>https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7.dmg</code></p>
+          <p>Checksum file: <code>https://github.com/Avenrow/listenara.com/releases/download/v1.0.1/Listenara-v1.0.1-b7.dmg.sha256</code></p>
+          <p>Expected SHA-256 value: <code>0773797915d06b042d61747b191ecaa5c6158e6299a058c97cd30cf644f33498</code>.</p>
         </div>
-        <p>Calculate the checksum in Terminal with:</p>
+        <p>In Terminal, calculate the downloaded file’s SHA-256 value with:</p>
         <pre><code>shasum -a 256 ~/Downloads/Listenara-v1.0.1-b7.dmg</code></pre>
+        <p>Compare the value Terminal prints with the expected value above.</p>
       </details>
       <noscript>
         <p class="launch-note">JavaScript is required to confirm agreement before downloading. Email listenara.app@gmail.com for help.</p>
