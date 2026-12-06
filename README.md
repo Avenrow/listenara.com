@@ -9,8 +9,9 @@ Static GitHub Pages site for `https://listenara.com`.
 - Porkbun DNS: apex `A` records and the `www` CNAME point to GitHub Pages.
 - HTTPS: `https://listenara.com` is served with HTTPS enforcement.
 - HTTP: `http://listenara.com` redirects to HTTPS.
-- Current release: Listenara 1.0.3 (Build 9), published on 2026-12-06.
+- Current release: Listenara 1.0.4 (Build 10), published on 2026-12-06.
 - The update manifest links the published DMG and SHA-256 sidecar.
+- Previous public release: Listenara 1.0.3 (Build 9), published on 2026-12-06.
 - Previous public release: Listenara 1.0.2 (Build 8), published on 2026-12-05.
 - Previous public release: Listenara 1.0.1 (Build 7), published on 2026-08-22.
 - Previous verified public release: `Listenara 1.0.0 (Build 6)`, published on
@@ -116,12 +117,12 @@ AAAA   @      2606:50c0:8003::153
 
 ## Published Release Assets
 
-Build 9 ships with these four verified assets:
+Build 10 ships with these four verified assets:
 
-- `Listenara-v1.0.3-b9.dmg`
-- `Listenara-v1.0.3-b9.dmg.sha256`
-- `Listenara-v1.0.3-b9-ai-skills.zip`
-- `Listenara-v1.0.3-b9-ai-skills.zip.sha256`
+- `Listenara-v1.0.4-b10.dmg`
+- `Listenara-v1.0.4-b10.dmg.sha256`
+- `Listenara-v1.0.4-b10-ai-skills.zip`
+- `Listenara-v1.0.4-b10-ai-skills.zip.sha256`
 
 Public export requires those exact artifacts to pass verification and the
 published release date to be recorded.
